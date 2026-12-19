@@ -6,8 +6,8 @@
     "vibe": "Старт",
     "rarity": "Common",
     "priceCoins": 0,
-    "accent": "#fbbf24",
-    "emoji": "⚡"
+    "accent": "#FACC15",
+    "image": "./skin_starter.jpg"
   },
   {
     "id": "cyber_m",
@@ -16,8 +16,8 @@
     "vibe": "Игры",
     "rarity": "Rare",
     "priceCoins": 60,
-    "accent": "#22d3ee",
-    "emoji": "🥷"
+    "accent": "#38BDF8",
+    "image": "./skin_cyber_m.jpg"
   },
   {
     "id": "cyber_f",
@@ -26,8 +26,8 @@
     "vibe": "Игры",
     "rarity": "Rare",
     "priceCoins": 60,
-    "accent": "#f472b6",
-    "emoji": "🎧"
+    "accent": "#E879F9",
+    "image": "./skin_cyber_f.jpg"
   },
   {
     "id": "anime_m",
@@ -36,8 +36,8 @@
     "vibe": "Аниме",
     "rarity": "Epic",
     "priceCoins": 110,
-    "accent": "#818cf8",
-    "emoji": "⚔️"
+    "accent": "#8B5CF6",
+    "image": "./skin_anime_m.jpg"
   },
   {
     "id": "anime_f",
@@ -46,8 +46,8 @@
     "vibe": "Аниме",
     "rarity": "Epic",
     "priceCoins": 110,
-    "accent": "#c084fc",
-    "emoji": "🔮"
+    "accent": "#A855F7",
+    "image": "./skin_anime_f.jpg"
   },
   {
     "id": "blog_m",
@@ -56,8 +56,8 @@
     "vibe": "Блогеры",
     "rarity": "Common",
     "priceCoins": 45,
-    "accent": "#fb923c",
-    "emoji": "🧢"
+    "accent": "#FB923C",
+    "image": "./skin_blog_m.jpg"
   },
   {
     "id": "acad_f",
@@ -66,8 +66,8 @@
     "vibe": "Кино",
     "rarity": "Rare",
     "priceCoins": 75,
-    "accent": "#e2e8f0",
-    "emoji": "🕯️"
+    "accent": "#C4B5FD",
+    "image": "./skin_acad_f.jpg"
   },
   {
     "id": "toon_f",
@@ -76,7 +76,7 @@
     "vibe": "Мульты",
     "rarity": "Rare",
     "priceCoins": 75,
-    "accent": "#34d399",
-    "emoji": "🧪"
+    "accent": "#34D399",
+    "image": "./skin_toon_f.jpg"
   }
 ]

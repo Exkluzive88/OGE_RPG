@@ -2,24 +2,87 @@ import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreak
 import { getLevelInfo, calcSubjectStats, buildLeagueTop } from './rpg.js';
 import { generateMathTask } from './math-generator.js';
 
-// Дизайнерские векторные иконки (без системных эмодзи)
+// Многоцветная игровая векторная графика (аватары скинов и босс)
 const ICONS = {
   math: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16L4 4v16z"/><path d="M8 16h3v-3"/></svg>',
   russian: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
   social: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 7h18M5 7l-2 7h4l-2-7zM19 7l-2 7h4l-2-7z"/></svg>',
   info: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
   hint: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
-  boss: '<svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>',
-  trophy: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>',
+  boss: `<svg viewBox="0 0 64 64" width="46" height="46">
+    <defs><linearGradient id="bgBoss" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient></defs>
+    <path d="M12 20 L6 8 L22 14 L32 8 L42 14 L58 8 L52 20 C56 30 52 48 32 56 C12 48 8 30 12 20 Z" fill="#1e0b2e" stroke="url(#bgBoss)" stroke-width="3"/>
+    <path d="M18 28 L28 33 L20 36 Z" fill="#fbbf24"/>
+    <path d="M46 28 L36 33 L44 36 Z" fill="#fbbf24"/>
+    <path d="M22 44 Q32 39 42 44" stroke="#f43f5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  trophy: `<svg width="64" height="64" viewBox="0 0 64 64">
+    <defs><linearGradient id="trG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="rgba(251,191,36,0.12)"/>
+    <path d="M20 14h24v14c0 8-5 14-12 14s-12-6-12-14V14z" fill="url(#trG)"/>
+    <path d="M20 18h-6c0 8 3 12 6 12M44 18h6c0 8-3 12-6 12" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="28" y="42" width="8" height="8" fill="#d97706"/>
+    <rect x="20" y="50" width="24" height="5" rx="2.5" fill="url(#trG)"/>
+  </svg>`,
   skin: {
-    starter: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
-    cyber_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6c0 5-3.8 9.7-9 11-5.2-1.3-9-6-9-11V6l9-4z"/><path d="M8 11h8"/></svg>',
-    cyber_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-    anime_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',
-    anime_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>',
-    blog_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
-    acad_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-    toon_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4 20a1 1 0 0 0 .85 1.5h14.3A1 1 0 0 0 20 20l-6-10.5V3"/></svg>'
+    starter: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="34" fill="#1f1142" stroke="url(#s1)" stroke-width="3"/>
+      <polygon points="44,12 20,44 38,44 34,68 60,34 42,34" fill="url(#s1)"/>
+    </svg>`,
+    cyber_m: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+      <path d="M16 58 C16 38 24 22 40 22 C56 22 64 38 64 58 L56 68 L24 68 Z" fill="#111827" stroke="#22d3ee" stroke-width="2.5"/>
+      <circle cx="40" cy="36" r="16" fill="#1e293b"/>
+      <rect x="24" y="30" width="32" height="10" rx="5" fill="url(#s2)"/>
+      <path d="M28 54 L40 60 L52 54" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    cyber_f: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
+      <path d="M22 24 L16 10 L30 18 M58 24 L64 10 L50 18" fill="url(#s3)"/>
+      <path d="M16 44 C16 26 26 16 40 16 C54 16 64 26 64 44" fill="none" stroke="url(#s3)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="11" y="36" width="10" height="20" rx="5" fill="#f472b6"/>
+      <rect x="59" y="36" width="10" height="20" rx="5" fill="#f472b6"/>
+      <circle cx="40" cy="44" r="16" fill="#1e1138" stroke="#f472b6" stroke-width="2"/>
+      <circle cx="34" cy="43" r="3" fill="#67e8f9"/><circle cx="46" cy="43" r="3" fill="#67e8f9"/>
+      <path d="M35 51 Q40 55 45 51" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    anime_m: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a5b4fc"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="32" fill="#0f0a24" stroke="url(#s4)" stroke-width="2.5"/>
+      <path d="M20 60 L58 22" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M26 48 L36 58" stroke="#818cf8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M24 26 Q40 16 56 26" stroke="#c084fc" stroke-width="2.5" fill="none"/>
+      <circle cx="33" cy="36" r="3.5" fill="#818cf8"/><circle cx="47" cy="36" r="3.5" fill="#818cf8"/>
+    </svg>`,
+    anime_f: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e879f9"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="28" fill="url(#s5)" opacity="0.25"/>
+      <circle cx="40" cy="40" r="22" fill="#1e1038" stroke="url(#s5)" stroke-width="3"/>
+      <path d="M40 12 L44 34 L66 40 L44 46 L40 68 L36 46 L14 40 L36 34 Z" fill="url(#s5)"/>
+      <circle cx="40" cy="40" r="6" fill="#fef08a"/>
+    </svg>`,
+    blog_m: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
+      <circle cx="40" cy="44" r="20" fill="#1c1917" stroke="#fb923c" stroke-width="2.5"/>
+      <path d="M18 38 C18 22 62 22 62 38 Z" fill="url(#s6)"/>
+      <rect x="44" y="34" width="24" height="6" rx="3" fill="#ea580c"/>
+      <rect x="27" y="42" width="11" height="6" rx="2" fill="#fb923c"/>
+      <rect x="42" y="42" width="11" height="6" rx="2" fill="#fb923c"/>
+    </svg>`,
+    acad_f: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient></defs>
+      <path d="M40 16 L66 28 L40 40 L14 28 Z" fill="url(#s7)"/>
+      <path d="M24 34 V50 C24 56 56 56 56 50 V34" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+      <path d="M62 30 V48" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="62" cy="50" r="3.5" fill="#fbbf24"/>
+    </svg>`,
+    toon_f: `<svg viewBox="0 0 80 80">
+      <defs><linearGradient id="s8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs>
+      <path d="M32 14 H48 M35 14 V28 L18 58 C16 62 19 66 24 66 H56 C61 66 64 62 62 58 L45 28 V14" fill="#064e3b" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M25 48 H55 L60 58 C61 61 59 63 55 63 H25 C21 63 19 61 20 58 Z" fill="url(#s8)"/>
+      <circle cx="34" cy="54" r="3" fill="#fef08a"/><circle cx="46" cy="50" r="2.5" fill="#fef08a"/>
+    </svg>`
   }
 };
 
@@ -47,8 +110,25 @@ let bossHp = 100;
 let bossStep = 0;
 let bossPool = [];
 
+// Эффект салюта / искр при правильном ответе
+function spawnSparks(x, y, colors = ['#fbbf24', '#e843f5', '#6366f1', '#34d399']) {
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'spark';
+    const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.4;
+    const dist = 40 + Math.random() * 75;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.background = colors[i % colors.length];
+    el.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+    el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 850);
+  }
+}
+
 async function bootstrap() {
-  // Навигацию подключаем СРАЗУ, чтобы кнопки всегда работали
   bindNavigation();
   bindControls();
 
@@ -73,7 +153,7 @@ async function bootstrap() {
   } catch (err) {
     console.error('Ошибка загрузки данных:', err);
     document.getElementById('forecastRings').innerHTML =
-      '<p class="muted-text">Не удалось загрузить базу JSON. Проверьте файлы subjects.json и tasks.json в корне репозитория.</p>';
+      '<p class="muted-text">Не удалось загрузить базу JSON. Проверьте файлы в корне репозитория.</p>';
   }
 }
 
@@ -116,19 +196,27 @@ function bindControls() {
     });
   });
 
-  document.getElementById('btnBuyFreeze').addEventListener('click', () => {
+  document.getElementById('btnBuyFreeze').addEventListener('click', (e) => {
     const res = buyStreakFreeze();
-    const btn = document.getElementById('btnBuyFreeze');
-    if (res === 'ok') { btn.textContent = 'Активно'; renderHUD(); }
-    else if (res === 'already') { btn.textContent = 'Уже куплено'; }
-    else { btn.textContent = 'Нужно 80 монет'; setTimeout(() => btn.textContent = 'Купить · 80', 1000); }
+    const btn = e.currentTarget;
+    if (res === 'ok') {
+      btn.textContent = 'Активно';
+      spawnSparks(e.clientX, e.clientY, ['#38bdf8', '#fbbf24']);
+      renderHUD();
+    } else if (res === 'already') {
+      btn.textContent = 'Уже куплено';
+    } else {
+      btn.textContent = 'Нужно 80 монет';
+      setTimeout(() => btn.textContent = 'Купить · 80', 1000);
+    }
   });
 
-  document.getElementById('btnActivatePro').addEventListener('click', () => {
+  document.getElementById('btnActivatePro').addEventListener('click', (e) => {
     state.isPro = true;
     state.hearts = 99;
     persistState();
     renderHUD();
+    spawnSparks(e.clientX, e.clientY);
     const fb = document.getElementById('proFb');
     fb.className = 'fb show ok';
     fb.innerHTML = '<b class="accent-gold">PRO активирован (демо-режим)!</b><br>Бесконечные сердечки и двойные монеты включены.';
@@ -209,9 +297,11 @@ function renderHUD() {
 
   const activeSkinObj = skins.find(s => s.id === state.activeSkin) || skins[0];
   if (activeSkinObj) {
-    document.getElementById('userAva').innerHTML = ICONS.skin[activeSkinObj.id] || ICONS.skin.starter;
+    document.getElementById('userAva').innerHTML = activeSkinObj.image
+      ? `<img src="${activeSkinObj.image}" alt="${activeSkinObj.name}" />`
+      : (ICONS.skin[activeSkinObj.id] || ICONS.skin.starter);
     document.getElementById('sidebarSkinRing').style.background =
-      `conic-gradient(from 0deg, ${activeSkinObj.accent}, var(--magenta), var(--indigo), ${activeSkinObj.accent})`;
+      `conic-gradient(from 0deg, ${activeSkinObj.accent}, var(--magenta), var(--cyan), ${activeSkinObj.accent})`;
   }
 }
 
@@ -272,7 +362,7 @@ function renderDashboard() {
     const activeBars = Math.round((st.pct / 100) * 7);
     let barsHtml = '';
     for (let i = 7; i >= 1; i--) {
-      barsHtml += `<div class="eq-seg" style="${i <= activeBars ? `background:${subj.color}` : ''}"></div>`;
+      barsHtml += `<div class="eq-seg" style="${i <= activeBars ? `background:${subj.color}; box-shadow: 0 0 8px ${subj.color}` : ''}"></div>`;
     }
     return `
       <div class="eq-col" data-open-subj="${subj.id}">
@@ -349,13 +439,14 @@ function renderTask() {
   `;
 
   container.querySelectorAll('.opt').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       if (taskLocked) return;
       const idx = Number(btn.dataset.idx);
       const fb = document.getElementById('taskFb');
       if (idx === task.correctIndex) {
         taskLocked = true;
         btn.classList.add('ok');
+        spawnSparks(e.clientX, e.clientY);
         const { gainedXp, gainedCoins } = recordCorrect(task);
         renderHUD();
         if (sprintActive) {
@@ -403,11 +494,12 @@ function renderBoss() {
     state.bossesDefeated++;
     persistState();
     renderHUD();
+    spawnSparks(window.innerWidth / 2, window.innerHeight / 2);
     box.innerHTML = `
-      <div style="text-align:center; padding:20px 10px;">
-        <div style="margin-bottom:12px;">${ICONS.trophy}</div>
-        <h2 style="font-family:var(--font-head); margin-bottom:8px;">Босс повержен!</h2>
-        <p class="muted-text" style="margin-bottom:18px;">Награда: +250 XP и +100 монет.</p>
+      <div style="text-align:center; padding:24px 10px;">
+        <div style="margin-bottom:14px;">${ICONS.trophy}</div>
+        <h2 style="font-family:var(--font-head); font-size:24px; margin-bottom:8px;">Босс повержен!</h2>
+        <p class="muted-text" style="margin-bottom:20px;">Награда: <b class="accent-gold">+250 XP</b> и <b class="accent-gold">+100 монет</b>.</p>
         <button class="pill-cta gold" id="btnBossAgain">Сразиться снова</button>
       </div>
     `;
@@ -420,7 +512,7 @@ function renderBoss() {
     <div class="boss-header">
       <div class="boss-avatar">${ICONS.boss}</div>
       <div style="flex:1;">
-        <div style="display:flex; justify-content:space-between; font-family:var(--font-head); font-size:14px;">
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-head); font-size:15px;">
           <b>Демон ОГЭ · ФИПИ</b>
           <span class="accent-magenta">${bossHp} / 100 HP</span>
         </div>
@@ -436,10 +528,11 @@ function renderBoss() {
   `;
 
   box.querySelectorAll('.opt').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const idx = Number(btn.dataset.idx);
       if (idx === task.correctIndex) {
         btn.classList.add('ok');
+        spawnSparks(e.clientX, e.clientY, ['#fbbf24', '#f43f5e']);
         bossHp = Math.max(0, bossHp - 25);
         bossStep++;
         setTimeout(renderBoss, 450);
@@ -502,25 +595,31 @@ function renderSkins() {
     const owned = state.ownedSkins.includes(skin.id);
     const equipped = state.activeSkin === skin.id;
     const btnText = equipped ? 'Надето' : owned ? 'Надеть' : `Купить · ${skin.priceCoins}`;
+    const btnClass = equipped ? 'equipped-gold' : owned ? 'indigo' : 'buy-purple';
+    const isEpic = skin.rarity === 'Epic' ? 'epic' : '';
+    const artHtml = skin.image
+      ? `<img class="skin-img" src="${skin.image}" alt="${skin.name}" loading="lazy" />`
+      : (ICONS.skin[skin.id] || ICONS.skin.starter);
     return `
-      <div class="skin-card ${equipped ? 'equipped' : ''}">
-        <div class="skin-preview" style="background: linear-gradient(135deg, ${skin.accent}, #1b1036); color:${skin.accent}">
-          <div class="skin-preview-inner">${ICONS.skin[skin.id] || ICONS.skin.starter}</div>
+      <div class="skin-card ${equipped ? 'equipped' : ''} ${isEpic}" style="--skin-accent:${skin.accent}">
+        <div class="skin-art-stage">${artHtml}</div>
+        <div class="skin-body">
+          <div>
+            <div class="skin-name">${skin.name}</div>
+            <div class="skin-meta">${skin.vibe} · ${skin.rarity}</div>
+          </div>
+          <button class="pill-cta ${btnClass}" data-skin-id="${skin.id}">${btnText}</button>
         </div>
-        <div>
-          <div class="skin-name">${skin.name}</div>
-          <div class="skin-meta">${skin.vibe} · ${skin.rarity}</div>
-        </div>
-        <button class="pill-cta ${equipped ? 'gold' : 'indigo'}" data-skin-id="${skin.id}">${btnText}</button>
       </div>
     `;
   }).join('');
 
   grid.querySelectorAll('[data-skin-id]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const skin = skins.find(s => s.id === btn.dataset.skinId);
       const res = buyOrEquipSkin(skin);
       if (res === 'no_coins') { btn.textContent = 'Мало монет'; setTimeout(renderSkins, 800); return; }
+      spawnSparks(e.clientX, e.clientY, [skin.accent, '#fbbf24', '#ffffff']);
       renderHUD();
       renderSkins();
     });

@@ -1,36 +1,46 @@
 /* =========================================================
-   THEME.CSS — ТОЛЬКО ВИЗУАЛЬНЫЕ ТОКЕНЫ
-   Меняйте цвета, шрифты, радиусы и тени здесь, не трогая
-   вёрстку (layout.css), компоненты (components.css) и JS.
+   THEME.CSS — Адаптировано под @neon_rpg_ui
    ========================================================= */
 :root {
-  --bg: #120926;
-  --bg-glow-1: rgba(232, 67, 245, 0.14);
-  --bg-glow-2: rgba(99, 102, 241, 0.16);
+  --bg: #140D24;
+  --bg-glow-1: rgba(139, 92, 246, 0.22);
+  --bg-glow-2: rgba(56, 189, 248, 0.16);
+  --bg-glow-3: rgba(250, 204, 21, 0.10);
 
-  --sidebar-top: #2b1a54;
-  --sidebar-bottom: #1f123e;
-  --topbar-bg: #1c1038;
+  --sidebar-top: #1B1233;
+  --sidebar-bottom: #120B22;
+  --topbar-bg: rgba(20, 13, 36, 0.88);
 
-  --panel: #1b1036;
-  --panel-hi: #231545;
-  --panel-deep: #140a2b;
-  --stage-bg: #100722;
+  --panel: #231A3D;
+  --panel-hi: #2B204B;
+  --panel-deep: #18102C;
+  --stage-bg: #100A1F;
 
-  --border: rgba(167, 139, 250, 0.16);
-  --border-hi: rgba(167, 139, 250, 0.3);
+  --border: rgba(139, 92, 246, 0.22);
+  --border-hi: rgba(139, 92, 246, 0.45);
+  --spec-top: rgba(255, 255, 255, 0.12);
 
-  --text: #f8fafc;
-  --muted: #9f93c4;
+  --text: #F8FAFC;
+  --muted: #A79BC6;
 
-  --gold: #fbbf24;
-  --gold-deep: #d97706;
-  --magenta: #e843f5;
-  --magenta-deep: #a21caf;
-  --indigo: #6366f1;
-  --indigo-light: #a5b4fc;
-  --indigo-deep: #4338ca;
-  --danger: #f43f5e;
+  --gold: #FACC15;
+  --gold-deep: #CA8A04;
+  --gold-glow: rgba(250, 204, 21, 0.38);
+
+  --magenta: #8B5CF6;
+  --magenta-deep: #6D28D9;
+  --magenta-glow: rgba(139, 92, 246, 0.42);
+
+  --indigo: #8B5CF6;
+  --indigo-light: #C4B5FD;
+  --indigo-deep: #5B21B6;
+  --indigo-glow: rgba(139, 92, 246, 0.42);
+
+  --cyan: #38BDF8;
+  --cyan-glow: rgba(56, 189, 248, 0.35);
+
+  --danger: #F43F5E;
+  --danger-glow: rgba(244, 63, 94, 0.4);
 
   --font-head: 'Manrope', -apple-system, sans-serif;
   --font-ui: 'Inter', -apple-system, sans-serif;
@@ -39,8 +49,8 @@
   --radius-shell: 24px;
   --radius-panel: 18px;
   --radius-card: 16px;
-  --radius-btn: 14px;
-  --shadow-shell: 0 30px 70px rgba(0, 0, 0, 0.6);
-  --shadow-panel: 0 12px 30px rgba(0, 0, 0, 0.25);
-  --shadow-btn-3d: 0 4px 0 #0d061c;
+  --radius-btn: 12px;
+  --shadow-shell: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(139, 92, 246, 0.18);
+  --shadow-panel: 0 14px 34px rgba(0, 0, 0, 0.38), inset 0 1px 0 var(--spec-top);
+  --shadow-btn-3d: 0 4px 0 #0B0616;
 }
