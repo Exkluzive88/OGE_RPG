@@ -1,369 +1,447 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="cyber-candy">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ОГЭ RPG — Тест 3 дизайнов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ОГЭ Стратег — Premium Dark UI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Manrope:wght@500;700;800&family=Onest:wght@400;600;700&family=Rubik:wght@700;800;900&family=Tektur:wght@600;700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #0b0d14;
+      --surface-1: #131622;
+      --surface-2: #1b2030;
+      --surface-3: #242a3f;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.14);
 
-    /* ===== 1. CYBER-CANDY DARK ===== */
-    [data-theme="cyber-candy"] {
-      --bg: #0f111a;
-      --bg-glow: radial-gradient(circle at 50% -10%, rgba(163, 230, 53, 0.14), transparent 55%);
-      --card: #1a1d2d;
-      --surface: #25293e;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #a3e635;
-      --accent-text: #0f111a;
-      --accent-shadow: #65a30d;
-      --secondary: #f43f5e;
-      --border: 2px solid #2e344e;
-      --radius: 22px;
-      --btn-radius: 16px;
-      --card-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      --btn-shadow: 0 5px 0 #11131f;
-      --btn-active-y: 4px;
-      --font-head: 'Unbounded', sans-serif;
-      --font-ui: 'Onest', sans-serif;
-      --trap-bg: rgba(244, 63, 94, 0.12);
-      --trap-border: 1.5px solid rgba(244, 63, 94, 0.45);
-      --ok-bg: #a3e635;
-      --ok-shadow: #65a30d;
-      --bad-bg: #f43f5e;
-      --bad-shadow: #be123c;
+      --muted: #8b95b0;
+
+      --lime: #a3e635;
+      --lime-deep: #65a30d;
+      --lime-glow: rgba(163, 230, 53, 0.22);
+
+      --rose: #f43f5e;
+      --rose-deep: #be123c;
+      --rose-glow: rgba(244, 63, 94, 0.2);
+
+      --amber: #fbbf24;
+      --violet: #a855f7;
+
+      --font-head: 'Manrope', -apple-system, sans-serif;
+      --font-ui: 'Inter', -apple-system, sans-serif;
+      --font-num: 'JetBrains Mono', monospace;
     }
 
-    /* ===== 2. NEO-POP BRUTAL ===== */
-    [data-theme="neo-pop"] {
-      --bg: #fffdf5;
-      --bg-glow: radial-gradient(#e5e0c8 1.2px, transparent 1.2px);
-      --bg-size: 20px 20px;
-      --card: #ffffff;
-      --surface: #fef08a;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #facc15;
-      --accent-text: #111827;
-      --accent-shadow: #111827;
-      --secondary: #a855f7;
-      --border: 2.5px solid #111827;
-      --radius: 20px;
-      --btn-radius: 14px;
-      --card-shadow: 6px 6px 0 #111827;
-      --btn-shadow: 4px 4px 0 #111827;
-      --btn-active-y: 3px;
-      --font-head: 'Rubik', sans-serif;
-      --font-ui: 'Manrope', sans-serif;
-      --trap-bg: #fce7f3;
-      --trap-border: 2px solid #111827;
-      --ok-bg: #4ade80;
-      --ok-shadow: #111827;
-      --bad-bg: #fb7185;
-      --bad-shadow: #111827;
-    }
-
-    /* ===== 3. ARCANE CYBER ===== */
-    [data-theme="arcane-cyber"] {
-      --bg: #070913;
-      --bg-glow: radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.2), transparent 45%),
-                 radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.2), transparent 45%);
-      --card: rgba(255, 255, 255, 0.055);
-      --surface: rgba(34, 211, 238, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #22d3ee;
-      --accent-text: #041017;
-      --accent-shadow: rgba(34, 211, 238, 0.45);
-      --secondary: #c084fc;
-      --border: 1.5px solid rgba(34, 211, 238, 0.35);
-      --radius: 18px;
-      --btn-radius: 12px;
-      --card-shadow: 0 0 28px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255,255,255,0.12);
-      --btn-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
-      --btn-active-y: 2px;
-      --font-head: 'Tektur', sans-serif;
-      --font-ui: 'Golos Text', sans-serif;
-      --trap-bg: rgba(192, 132, 252, 0.12);
-      --trap-border: 1px solid rgba(192, 132, 252, 0.5);
-      --ok-bg: #22d3ee;
-      --ok-shadow: rgba(34, 211, 238, 0.55);
-      --bad-bg: #f43f5e;
-      --bad-shadow: rgba(244, 63, 94, 0.5);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg);
-      background-image: var(--bg-glow);
-      background-size: var(--bg-size, auto);
+      background:
+        radial-gradient(600px circle at 50% -120px, rgba(163, 230, 53, 0.11), transparent 60%),
+        radial-gradient(420px circle at 95% 85%, rgba(244, 63, 94, 0.08), transparent 55%),
+        var(--bg);
       color: var(--text);
       font-family: var(--font-ui);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 14px 36px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      justify-content: center;
+      padding: 16px 14px 32px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Переключатель тем */
-    .switcher {
-      display: flex;
-      gap: 8px;
-      background: var(--card);
-      border: var(--border);
-      padding: 6px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(12px);
-    }
-    .sw-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .sw-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    /* Контейнер приложения */
     .app {
       width: 100%;
-      max-width: 420px;
+      max-width: 410px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    /* Верхняя RPG-панель */
-    .hud {
+    /* ===== TOP HUD (Native App Bar) ===== */
+    .topbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .pill {
-      background: var(--card);
-      border: var(--border);
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      padding: 5px 12px 5px 6px;
       border-radius: 999px;
-      padding: 7px 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--lime), #22d3ee);
+      display: grid;
+      place-items: center;
+      color: #0b0d14;
       font-family: var(--font-head);
-      font-size: 12px;
       font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 0 12px var(--lime-glow);
+    }
+
+    .lvl-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .lvl-meta span {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .lvl-meta b {
+      font-family: var(--font-num);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill {
       display: flex;
       align-items: center;
       gap: 5px;
-      box-shadow: var(--btn-shadow);
-      backdrop-filter: blur(12px);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
-    .pill.combo {
-      background: var(--secondary);
+    .stat-pill svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .stat-pill.streak { color: var(--amber); }
+    .stat-pill.hearts { color: var(--rose); }
+    .stat-pill.combo {
+      background: linear-gradient(135deg, rgba(244,63,94,0.22), rgba(168,85,247,0.22));
+      border-color: rgba(244,63,94,0.4);
       color: #fff;
-      border-color: transparent;
     }
-    [data-theme="neo-pop"] .pill.combo { border: 2px solid #111827; }
 
-    /* Прогноз оценки */
+    /* ===== FORECAST / PROGRESS CARD ===== */
     .forecast {
-      background: var(--card);
-      border: var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, var(--surface-1), #10131e);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.06);
     }
-    .forecast-top {
+
+    .forecast-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .forecast-grade {
-      font-family: var(--font-head);
-      color: var(--accent);
-    }
-    [data-theme="neo-pop"] .forecast-grade { color: #9333ea; }
-    .bar-bg {
-      height: 10px;
-      background: var(--surface);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(128,128,128,0.2);
-    }
-    .bar-fill {
-      height: 100%;
-      width: 58%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(.34,1.56,.64,1);
+      align-items: center;
+      margin-bottom: 10px;
     }
 
-    /* Карточка задания */
+    .subject-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .segments {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .seg {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+      position: relative;
+    }
+    .seg.done {
+      background: linear-gradient(90deg, #84cc16, var(--lime));
+      box-shadow: 0 0 10px var(--lime-glow);
+    }
+    .seg.active {
+      background: var(--surface-3);
+    }
+    .seg.active::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, #84cc16, var(--lime));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(.34,1.56,.64,1);
+    }
+    .seg.active.filled::after { width: 100%; }
+
+    /* ===== MAIN TASK CARD ===== */
     .card {
       position: relative;
-      background: var(--card);
-      border: var(--border);
-      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--surface-1) 0%, #111420 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 26px;
       padding: 20px;
-      box-shadow: var(--card-shadow);
-      backdrop-filter: blur(16px);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
       overflow: hidden;
     }
-    .tag-row {
+
+    .card-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
     }
-    .badge {
-      font-family: var(--font-head);
+
+    .task-tag {
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid rgba(128,128,128,0.25);
     }
-    .xp-tag {
-      font-family: var(--font-head);
+
+    .xp-reward {
+      font-family: var(--font-num);
       font-size: 12px;
-      color: var(--accent);
-    }
-    [data-theme="neo-pop"] .xp-tag {
-      background: #111827;
-      color: #facc15;
-      padding: 4px 9px;
-      border-radius: 8px;
+      font-weight: 800;
+      color: var(--lime);
     }
 
     .question-title {
       font-family: var(--font-head);
-      font-size: 17px;
-      line-height: 1.35;
-      margin-bottom: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 18px;
+      color: #ffffff;
     }
 
-    .math-box {
-      background: var(--surface);
-      border: var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      font-family: var(--font-head);
-      font-size: 26px;
-      margin-bottom: 18px;
+    /* Math Display Stage */
+    .math-stage {
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.04), transparent 70%), var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
       display: flex;
       justify-content: center;
       align-items: center;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.45);
     }
+
     .frac {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      line-height: 1.15;
+      font-family: var(--font-num);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    .frac .num { border-bottom: 2.5px solid var(--text); padding: 0 10px 4px; }
-    .frac .den { padding-top: 4px; }
+    .frac .num {
+      border-bottom: 2.5px solid rgba(255,255,255,0.85);
+      padding: 0 14px 6px;
+    }
+    .frac .den { padding-top: 6px; }
+    .frac sup { font-size: 0.6em; color: var(--lime); }
 
-    /* Варианты ответов */
+    /* ===== TACTILE 3D ANSWER BUTTONS ===== */
     .options {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-    .opt {
-      background: var(--surface);
-      color: var(--text);
-      border: var(--border);
-      border-radius: var(--btn-radius);
-      padding: 15px 10px;
-      font-family: var(--font-head);
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: var(--btn-shadow);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
-    }
-    .opt:active {
-      transform: translateY(var(--btn-active-y));
-      box-shadow: 0 1px 0 var(--accent-shadow);
-    }
-    .opt.correct {
-      background: var(--ok-bg);
-      color: var(--accent-text);
-      box-shadow: 0 4px 0 var(--ok-shadow);
-      border-color: transparent;
-    }
-    .opt.wrong {
-      background: var(--bad-bg);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--bad-shadow);
-      border-color: transparent;
-      animation: shake 0.35s ease;
+      margin-bottom: 16px;
     }
 
-    /* Нижние действия */
-    .actions {
+    .opt {
+      position: relative;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--surface-3), var(--surface-2));
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      padding: 16px 14px;
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #090b12, inset 0 1px 0 rgba(255,255,255,0.1);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s, border-color 0.2s;
+    }
+
+    .opt-key {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .opt:hover { border-color: rgba(255,255,255,0.25); }
+    .opt:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #090b12;
+    }
+
+    .opt.correct {
+      background: linear-gradient(180deg, #bef264, var(--lime));
+      color: #0b0d14;
+      border-color: transparent;
+      box-shadow: 0 4px 0 var(--lime-deep), 0 0 22px var(--lime-glow);
+    }
+    .opt.correct .opt-key {
+      background: rgba(11,13,20,0.15);
+      border-color: transparent;
+      color: #0b0d14;
+    }
+
+    .opt.wrong {
+      background: linear-gradient(180deg, #fb7185, var(--rose));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 0 var(--rose-deep), 0 0 20px var(--rose-glow);
+      animation: shake 0.34s ease;
+    }
+    .opt.wrong .opt-key {
+      background: rgba(255,255,255,0.2);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* ===== FOOTER ACTIONS ===== */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
       gap: 10px;
     }
-    .btn-mini {
-      flex: 1;
-      padding: 11px;
-      border-radius: var(--btn-radius);
-      border: var(--border);
-      background: transparent;
-      color: var(--text);
-      font-family: var(--font-ui);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      font-family: var(--font-head);
-      box-shadow: 0 4px 0 var(--accent-shadow);
-    }
 
-    /* Блок подсказки / Ловушки ОГЭ */
-    .feedback {
-      margin-top: 14px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
       padding: 13px 14px;
       border-radius: 14px;
-      background: var(--trap-bg);
-      border: var(--trap-border);
+      font-family: var(--font-head);
       font-size: 13.5px;
-      line-height: 1.45;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 0 #090b12;
+    }
+    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #090b12; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #bef264, var(--lime));
+      color: #0b0d14;
+      border: none;
+      box-shadow: 0 4px 0 var(--lime-deep), 0 8px 20px var(--lime-glow);
+    }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lime-deep); }
+
+    /* ===== FEEDBACK DRAWER ===== */
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
       display: none;
     }
-    .feedback.show { display: block; animation: pop 0.25s ease; }
-    .feedback b { font-family: var(--font-head); font-size: 12px; display: block; margin-bottom: 4px; }
+    .feedback.show { display: block; animation: slideUp 0.24s cubic-bezier(.22,1,.36,1); }
+    .feedback.ok {
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+    }
+    .feedback.bad {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+    }
+    .feedback.hint {
+      background: rgba(251, 191, 36, 0.09);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .fb-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .feedback.ok .fb-title { color: var(--lime); }
+    .feedback.bad .fb-title { color: #fb7185; }
+    .feedback.hint .fb-title { color: var(--amber); }
 
-    /* Всплывающий XP */
+    /* Floating XP */
     .float-xp {
       position: absolute;
       top: 18px;
       right: 20px;
-      font-family: var(--font-head);
-      font-size: 18px;
-      color: var(--accent);
+      font-family: var(--font-num);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--lime);
+      text-shadow: 0 0 14px var(--lime-glow);
       pointer-events: none;
       opacity: 0;
     }
@@ -374,71 +452,88 @@
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    @keyframes pop {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     @keyframes flyUp {
       0% { opacity: 1; transform: translateY(0) scale(0.9); }
-      100% { opacity: 0; transform: translateY(-34px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-32px) scale(1.12); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Переключатель 3 дизайнов -->
-  <div class="switcher">
-    <button class="sw-btn active" onclick="setTheme('cyber-candy', this)">Cyber-Candy</button>
-    <button class="sw-btn" onclick="setTheme('neo-pop', this)">Neo-Pop</button>
-    <button class="sw-btn" onclick="setTheme('arcane-cyber', this)">Arcane Cyber</button>
-  </div>
-
   <main class="app">
-    <!-- Верхний RPG HUD -->
-    <div class="hud">
-      <div class="pill">🔥 7</div>
-      <div class="pill combo" id="comboBadge">⚡ x3</div>
-      <div class="pill" id="heartsBadge">❤️ 5</div>
-      <div class="pill" id="xpBadge">⭐ 420 XP</div>
-    </div>
-
-    <!-- Прогноз оценки -->
-    <div class="forecast">
-      <div class="forecast-top">
-        <span>Прогноз ОГЭ · Математика</span>
-        <span class="forecast-grade" id="gradeText">Оценка «4» (16/31 б.)</span>
+    <!-- TOP HUD -->
+    <header class="topbar">
+      <div class="profile-chip">
+        <div class="avatar">5</div>
+        <div class="lvl-meta">
+          <span>Уровень</span>
+          <b id="xpText">420 XP</b>
+        </div>
       </div>
-      <div class="bar-bg"><div class="bar-fill" id="gradeBar"></div></div>
-    </div>
 
-    <!-- Карточка задания -->
+      <div class="stats">
+        <div class="stat-pill streak" title="Ударный режим">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2c.2 3.2-1.8 5.2-3.5 6.8C8.3 10.4 7 12.2 7 14.5 7 18.1 9.7 21 13 21c3.6 0 6-2.7 6-6.2 0-3.3-2-6.1-3.3-7.6-.4 1.5-1.1 2.4-2.1 2.8.8-2.4.7-5.5-.1-8z"/></svg>
+          <span>7</span>
+        </div>
+        <div class="stat-pill combo" id="comboPill" title="Комбо">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          <span id="comboVal">x3</span>
+        </div>
+        <div class="stat-pill hearts" title="Жизни">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="heartsVal">5</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- FORECAST PROGRESS -->
+    <section class="forecast">
+      <div class="forecast-head">
+        <span class="subject-name">Математика ОГЭ · Серия дня</span>
+        <span class="grade-pill" id="gradeText">Прогноз: «4» · 16/31 б.</span>
+      </div>
+      <div class="segments">
+        <div class="seg done"></div>
+        <div class="seg done"></div>
+        <div class="seg done"></div>
+        <div class="seg active" id="activeSeg"></div>
+        <div class="seg"></div>
+      </div>
+    </section>
+
+    <!-- TASK CARD -->
     <section class="card">
-      <div class="float-xp" id="floatXp">+100 XP!</div>
+      <div class="float-xp" id="floatXp">+100 XP</div>
 
-      <div class="tag-row">
-        <span class="badge">Задание №8 · Степени</span>
-        <span class="xp-tag">+100 XP</span>
+      <div class="card-meta">
+        <span class="task-tag">Задание №8 · Степени</span>
+        <span class="xp-reward">+100 XP</span>
       </div>
 
-      <h1 class="question-title">Найди значение выражения:</h1>
+      <h1 class="question-title">Найди значение выражения</h1>
 
-      <div class="math-box">
+      <div class="math-stage">
         <div class="frac">
           <span class="num">(2<sup>3</sup>)<sup>4</sup></span>
           <span class="den">2<sup>9</sup></span>
         </div>
       </div>
 
-      <div class="options" id="options">
-        <button class="opt" onclick="check(this, 2)">2</button>
-        <button class="opt" onclick="check(this, 4)">4</button>
-        <button class="opt" onclick="check(this, 8)">8</button>
-        <button class="opt" onclick="check(this, 16)">16</button>
+      <div class="options">
+        <button class="opt" onclick="check(this, 2)"><span class="opt-key">A</span>2</button>
+        <button class="opt" onclick="check(this, 4)"><span class="opt-key">B</span>4</button>
+        <button class="opt" onclick="check(this, 8)"><span class="opt-key">C</span>8</button>
+        <button class="opt" onclick="check(this, 16)"><span class="opt-key">D</span>16</button>
       </div>
 
       <div class="actions">
-        <button class="btn-mini" onclick="toggleHint()">💡 Подсказка</button>
-        <button class="btn-mini btn-primary" onclick="resetTask()">↻ Ещё раз</button>
+        <button class="btn btn-ghost" onclick="showHint()">Подсказка</button>
+        <button class="btn btn-primary" onclick="resetTask()">Сбросить тест</button>
       </div>
 
       <div class="feedback" id="feedback"></div>
@@ -448,12 +543,6 @@
   <script>
     let xp = 420, hearts = 5, combo = 3, solved = false;
 
-    function setTheme(theme, btn) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
     function check(btn, val) {
       if (solved) return;
       const fb = document.getElementById('feedback');
@@ -462,39 +551,41 @@
         solved = true;
         btn.classList.add('correct');
         xp += 100; combo += 1;
-        document.getElementById('xpBadge').textContent = `⭐ ${xp} XP`;
-        document.getElementById('comboBadge').textContent = `⚡ x${combo}`;
-        document.getElementById('gradeBar').style.width = '68%';
-        document.getElementById('gradeText').textContent = 'Оценка «4» (17/31 б.)';
+        document.getElementById('xpText').textContent = `${xp} XP`;
+        document.getElementById('comboVal').textContent = `x${combo}`;
+        document.getElementById('gradeText').textContent = 'Прогноз: «4» · 17/31 б.';
+        document.getElementById('activeSeg').classList.add('filled');
 
         const fx = document.getElementById('floatXp');
         fx.classList.remove('fly');
         void fx.offsetWidth;
         fx.classList.add('fly');
 
-        fb.innerHTML = '<b>🔥 Красава! Разбор на пальцах:</b>Степень в степени — перемножаем: (2³)⁴ = 2¹². При делении степени вычитаем: 12 − 9 = 3. Остаётся 2³ = 8.';
-        fb.classList.add('show');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = '<div class="fb-title">Верно · Разбор на пальцах</div>Степень в степени перемножаем: (2³)⁴ = 2¹². При делении показатели вычитаем: 12 − 9 = 3. Получаем 2³ = 8.';
       } else {
         btn.classList.add('wrong');
         hearts = Math.max(0, hearts - 1);
         combo = 1;
-        document.getElementById('heartsBadge').textContent = `❤️ ${hearts}`;
-        document.getElementById('comboBadge').textContent = `⚡ x${combo}`;
-        fb.innerHTML = '<b>⚠️ Ловушка ОГЭ!</b>Многие складывают 3 + 4 = 7. Но когда степень стоит за скобкой, показатели <u>перемножаются</u> (3 × 4 = 12). Попробуй ещё раз!';
-        fb.classList.add('show');
+        document.getElementById('heartsVal').textContent = hearts;
+        document.getElementById('comboVal').textContent = `x${combo}`;
+
+        fb.className = 'feedback show bad';
+        fb.innerHTML = '<div class="fb-title">Ловушка ОГЭ</div>Частая ошибка — сложить 3 + 4 = 7. Когда степень стоит за скобкой, показатели <b>перемножаются</b> (3 × 4 = 12). Попробуй ещё раз.';
       }
     }
 
-    function toggleHint() {
+    function showHint() {
       const fb = document.getElementById('feedback');
-      fb.innerHTML = '<b>💡 Подсказка:</b>Сначала раскрой скобки по правилу (aᵐ)ⁿ = aᵐ·ⁿ, а потом вычти нижнюю степень из верхней.';
-      fb.classList.add('show');
+      fb.className = 'feedback show hint';
+      fb.innerHTML = '<div class="fb-title">Подсказка</div>Сначала раскрой скобки по правилу (aᵐ)ⁿ = aᵐ·ⁿ, затем вычти степень знаменателя из степени числителя.';
     }
 
     function resetTask() {
       solved = false;
       document.querySelectorAll('.opt').forEach(b => b.classList.remove('correct', 'wrong'));
-      document.getElementById('feedback').classList.remove('show');
+      document.getElementById('feedback').className = 'feedback';
+      document.getElementById('activeSeg').classList.remove('filled');
     }
   </script>
 </body>
