@@ -462,3 +462,34 @@
   object-position: center top;
   display: block;
 }
+
+
+/* ===== ФИКС ОБРЕЗКИ КАРТОЧЕК И ЖИВЫЕ БЕЙДЖИ ===== */
+.skin-art-stage {
+  height: auto !important;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+.skin-art-stage img.skin-img {
+  object-fit: cover;
+  object-position: center center;
+}
+.skin-rarity {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 10, 31, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.skin-rarity.Common { color: #E2E8F0; border: 1px solid rgba(226, 232, 240, 0.35); }
+.skin-rarity.Rare { color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.5); }
+.skin-rarity.Epic { color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.65); background: rgba(76, 29, 149, 0.72); }

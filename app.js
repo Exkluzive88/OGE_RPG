@@ -602,6 +602,7 @@ function renderSkins() {
       : (ICONS.skin[skin.id] || ICONS.skin.starter);
     return `
       <div class="skin-card ${equipped ? 'equipped' : ''} ${isEpic}" style="--skin-accent:${skin.accent}">
+        <span class="skin-rarity ${skin.rarity}">${skin.rarity}</span>
         <div class="skin-art-stage">${artHtml}</div>
         <div class="skin-body">
           <div>
