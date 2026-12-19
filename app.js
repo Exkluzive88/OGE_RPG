@@ -32,10 +32,10 @@ async function bootstrap() {
   await initState();
 
   const [subjRes, taskRes, skinRes, cardRes] = await Promise.all([
-    fetch('./data/subjects.json'),
-    fetch('./data/tasks.json'),
-    fetch('./data/skins.json'),
-    fetch('./data/flashcards.json')
+    fetch('./subjects.json'),
+    fetch('./tasks.json'),
+    fetch('./skins.json'),
+    fetch('./flashcards.json')
   ]);
 
   subjects = await subjRes.json();
