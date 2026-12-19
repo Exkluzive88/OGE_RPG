@@ -2,6 +2,27 @@ import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreak
 import { getLevelInfo, calcSubjectStats, buildLeagueTop } from './rpg.js';
 import { generateMathTask } from './math-generator.js';
 
+// Дизайнерские векторные иконки (без системных эмодзи)
+const ICONS = {
+  math: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16L4 4v16z"/><path d="M8 16h3v-3"/></svg>',
+  russian: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  social: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 7h18M5 7l-2 7h4l-2-7zM19 7l-2 7h4l-2-7z"/></svg>',
+  info: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+  hint: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  boss: '<svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L4 5v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V5l-8-3z"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>',
+  trophy: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>',
+  skin: {
+    starter: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+    cyber_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6c0 5-3.8 9.7-9 11-5.2-1.3-9-6-9-11V6l9-4z"/><path d="M8 11h8"/></svg>',
+    cyber_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+    anime_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',
+    anime_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>',
+    blog_m: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>',
+    acad_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+    toon_f: '<svg class="ico ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6.5L4 20a1 1 0 0 0 .85 1.5h14.3A1 1 0 0 0 20 20l-6-10.5V3"/></svg>'
+  }
+};
+
 let subjects = [];
 let tasks = [];
 let skins = [];
@@ -13,39 +34,47 @@ let currentTaskIndex = 0;
 let cardIndex = 0;
 let cardFlipped = false;
 
-let mode = 'normal'; // 'normal' | 'mistakes' | 'generator'
+let mode = 'normal';
 let taskLocked = false;
 let skinGenderFilter = 'ALL';
 
-// Спринт 60 сек
 let sprintActive = false;
 let sprintSeconds = 60;
 let sprintScore = 0;
 let sprintTimerId = null;
 
-// Босс
 let bossHp = 100;
 let bossStep = 0;
 let bossPool = [];
 
 async function bootstrap() {
-  await initState();
-
-  const [subjRes, taskRes, skinRes, cardRes] = await Promise.all([
-    fetch('./subjects.json'),
-    fetch('./tasks.json'),
-    fetch('./skins.json'),
-    fetch('./flashcards.json')
-  ]);
-
-  subjects = await subjRes.json();
-  tasks = await taskRes.json();
-  skins = await skinRes.json();
-  flashcards = await cardRes.json();
-
+  // Навигацию подключаем СРАЗУ, чтобы кнопки всегда работали
   bindNavigation();
   bindControls();
-  renderAll();
+
+  await initState();
+
+  try {
+    const [subjRes, taskRes, skinRes, cardRes] = await Promise.all([
+      fetch('./subjects.json'),
+      fetch('./tasks.json'),
+      fetch('./skins.json'),
+      fetch('./flashcards.json')
+    ]);
+
+    if (!subjRes.ok || !taskRes.ok) throw new Error('JSON load failed');
+
+    subjects = await subjRes.json();
+    tasks = await taskRes.json();
+    skins = await skinRes.json();
+    flashcards = await cardRes.json();
+
+    renderAll();
+  } catch (err) {
+    console.error('Ошибка загрузки данных:', err);
+    document.getElementById('forecastRings').innerHTML =
+      '<p class="muted-text">Не удалось загрузить базу JSON. Проверьте файлы subjects.json и tasks.json в корне репозитория.</p>';
+  }
 }
 
 function bindNavigation() {
@@ -67,7 +96,7 @@ function bindControls() {
   document.getElementById('btnGenMath').addEventListener('click', (e) => {
     stopSprint();
     mode = mode === 'generator' ? 'normal' : 'generator';
-    e.target.classList.toggle('active', mode === 'generator');
+    e.currentTarget.classList.toggle('active', mode === 'generator');
     if (mode === 'generator') activeSubjectId = 'math';
     renderSubjectTabs();
     renderTask();
@@ -90,9 +119,9 @@ function bindControls() {
   document.getElementById('btnBuyFreeze').addEventListener('click', () => {
     const res = buyStreakFreeze();
     const btn = document.getElementById('btnBuyFreeze');
-    if (res === 'ok') { btn.textContent = '❄️ Активно'; renderHUD(); }
+    if (res === 'ok') { btn.textContent = 'Активно'; renderHUD(); }
     else if (res === 'already') { btn.textContent = 'Уже куплено'; }
-    else { btn.textContent = 'Нужно 80 🪙'; setTimeout(() => btn.textContent = 'Купить · 80 🪙', 1000); }
+    else { btn.textContent = 'Нужно 80 монет'; setTimeout(() => btn.textContent = 'Купить · 80', 1000); }
   });
 
   document.getElementById('btnActivatePro').addEventListener('click', () => {
@@ -107,8 +136,8 @@ function bindControls() {
 
   document.getElementById('btnAskParents').addEventListener('click', () => {
     const mathSubj = subjects.find(s => s.id === 'math');
-    const st = calcSubjectStats(mathSubj, tasks, state.solvedIds);
-    const text = `Мам/пап, я готовлюсь к ОГЭ в тренажёре «ОГЭ Стратег». Уже набрал ${state.xp} XP, решил ${state.solvedIds.length} заданий (прогноз по математике: оценка «${st.grade}»). Открой мне полный PRO-доступ до экзамена за 299 ₽: ${window.location.href}`;
+    const grade = mathSubj ? calcSubjectStats(mathSubj, tasks, state.solvedIds).grade : '4';
+    const text = `Мам/пап, я готовлюсь к ОГЭ в тренажёре «ОГЭ Стратег». Уже набрал ${state.xp} XP, решил ${state.solvedIds.length} заданий (прогноз по математике: оценка «${grade}»). Открой мне полный PRO-доступ до экзамена за 299 ₽: ${window.location.href}`;
     if (navigator.clipboard) navigator.clipboard.writeText(text);
     const fb = document.getElementById('proFb');
     fb.className = 'fb show hint';
@@ -148,11 +177,11 @@ function switchView(viewId) {
   document.getElementById(`view-${viewId}`).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
 
-  if (viewId === 'dash') renderDashboard();
-  if (viewId === 'trainer') { renderSubjectTabs(); renderTask(); }
-  if (viewId === 'boss') startBossBattle();
-  if (viewId === 'cards') { renderCardTabs(); renderFlashcard(); }
-  if (viewId === 'skins') renderSkins();
+  if (viewId === 'dash' && subjects.length) renderDashboard();
+  if (viewId === 'trainer' && subjects.length) { renderSubjectTabs(); renderTask(); }
+  if (viewId === 'boss' && tasks.length) startBossBattle();
+  if (viewId === 'cards' && flashcards.length) { renderCardTabs(); renderFlashcard(); }
+  if (viewId === 'skins' && skins.length) renderSkins();
 }
 
 function renderAll() {
@@ -170,17 +199,17 @@ function renderHUD() {
   document.getElementById('sideLeague').textContent = `Лига: ${league}`;
   document.getElementById('leagueName').textContent = `${league} лига`;
 
-  document.getElementById('hudStreak').textContent = state.streakFreeze ? `${state.streak} ❄️` : state.streak;
+  document.getElementById('hudStreak').textContent = state.streakFreeze ? `${state.streak} (защита)` : state.streak;
   document.getElementById('hudCombo').textContent = `x${state.combo}`;
   document.getElementById('hudHearts').textContent = state.isPro ? '∞' : state.hearts;
   document.getElementById('hudCoins').textContent = state.coins;
   document.getElementById('userName').textContent = state.isPro ? 'PRO · 9 класс' : state.userName;
 
-  if (state.streakFreeze) document.getElementById('btnBuyFreeze').textContent = '❄️ Активно';
+  if (state.streakFreeze) document.getElementById('btnBuyFreeze').textContent = 'Активно';
 
   const activeSkinObj = skins.find(s => s.id === state.activeSkin) || skins[0];
   if (activeSkinObj) {
-    document.getElementById('userAva').textContent = activeSkinObj.emoji;
+    document.getElementById('userAva').innerHTML = ICONS.skin[activeSkinObj.id] || ICONS.skin.starter;
     document.getElementById('sidebarSkinRing').style.background =
       `conic-gradient(from 0deg, ${activeSkinObj.accent}, var(--magenta), var(--indigo), ${activeSkinObj.accent})`;
   }
@@ -268,7 +297,7 @@ function renderSubjectTabs() {
   const tabsEl = document.getElementById('subjectTabs');
   tabsEl.innerHTML = subjects.map(s => `
     <button class="subj-tab ${s.id === activeSubjectId && mode === 'normal' ? 'active' : ''}" data-subj="${s.id}">
-      ${s.icon} ${s.name}
+      ${ICONS[s.id] || ''} ${s.name}
     </button>
   `).join('');
 
@@ -298,12 +327,13 @@ function getCurrentTask() {
 function renderTask() {
   taskLocked = false;
   const task = getCurrentTask();
+  if (!task) return;
   const subj = subjects.find(s => s.id === task.subject);
   const container = document.getElementById('taskContainer');
 
   container.innerHTML = `
     <div class="panel-title">
-      <span>${mode === 'mistakes' ? 'Работа над ошибками · ' : mode === 'generator' ? '∞ Генератор · ' : ''}${subj.name} · №${task.ogeNumber}</span>
+      <span>${mode === 'mistakes' ? 'Работа над ошибками · ' : mode === 'generator' ? 'Генератор · ' : ''}${subj.name} · №${task.ogeNumber}</span>
       <span class="accent-gold">+${task.xp} XP</span>
     </div>
     <h2 class="task-question">${task.question}</h2>
@@ -312,7 +342,7 @@ function renderTask() {
       ${task.options.map((opt, idx) => `<button class="opt" data-idx="${idx}">${opt}</button>`).join('')}
     </div>
     <div class="task-actions">
-      <button class="pill-cta indigo" id="btnHint">💡 Подсказка</button>
+      <button class="pill-cta indigo" id="btnHint">${ICONS.hint} Подсказка</button>
       <button class="pill-cta gold" id="btnNext">Дальше →</button>
     </div>
     <div class="fb" id="taskFb"></div>
@@ -335,7 +365,7 @@ function renderTask() {
           return;
         }
         fb.className = 'fb show ok';
-        fb.innerHTML = `<b class="accent-gold">Верно! +${gainedXp} XP и +${gainedCoins} 🪙</b><br>${task.explanation}`;
+        fb.innerHTML = `<b class="accent-gold">Верно! +${gainedXp} XP и +${gainedCoins} монет</b><br>${task.explanation}`;
       } else {
         btn.classList.add('bad');
         recordWrong(task);
@@ -358,7 +388,6 @@ function renderTask() {
   });
 }
 
-// ===== БИТВА С БОССОМ =====
 function startBossBattle() {
   bossHp = 100;
   bossStep = 0;
@@ -376,9 +405,9 @@ function renderBoss() {
     renderHUD();
     box.innerHTML = `
       <div style="text-align:center; padding:20px 10px;">
-        <div style="font-size:48px; margin-bottom:10px;">🏆</div>
+        <div style="margin-bottom:12px;">${ICONS.trophy}</div>
         <h2 style="font-family:var(--font-head); margin-bottom:8px;">Босс повержен!</h2>
-        <p class="muted-text" style="margin-bottom:18px;">Награда: +250 XP и +100 🪙 монет.</p>
+        <p class="muted-text" style="margin-bottom:18px;">Награда: +250 XP и +100 монет.</p>
         <button class="pill-cta gold" id="btnBossAgain">Сразиться снова</button>
       </div>
     `;
@@ -389,7 +418,7 @@ function renderBoss() {
   const task = bossPool[bossStep % bossPool.length];
   box.innerHTML = `
     <div class="boss-header">
-      <div class="boss-avatar">👹</div>
+      <div class="boss-avatar">${ICONS.boss}</div>
       <div style="flex:1;">
         <div style="display:flex; justify-content:space-between; font-family:var(--font-head); font-size:14px;">
           <b>Демон ОГЭ · ФИПИ</b>
@@ -420,17 +449,16 @@ function renderBoss() {
         renderHUD();
         const fb = document.getElementById('bossFb');
         fb.className = 'fb show bad';
-        fb.innerHTML = `<b class="accent-magenta">Босс контратаковал! −1 ❤️</b><br>${task.trap}`;
+        fb.innerHTML = `<b class="accent-magenta">Босс контратаковал! −1 жизнь</b><br>${task.trap}`;
       }
     });
   });
 }
 
-// ===== ФЛЭШ-КАРТОЧКИ =====
 function renderCardTabs() {
   const el = document.getElementById('cardSubjectTabs');
   el.innerHTML = subjects.map(s => `
-    <button class="subj-tab ${s.id === cardSubjectId ? 'active' : ''}" data-csubj="${s.id}">${s.icon} ${s.name}</button>
+    <button class="subj-tab ${s.id === cardSubjectId ? 'active' : ''}" data-csubj="${s.id}">${ICONS[s.id] || ''} ${s.name}</button>
   `).join('');
   el.querySelectorAll('.subj-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -445,6 +473,7 @@ function renderCardTabs() {
 
 function renderFlashcard() {
   const pool = flashcards.filter(c => c.subject === cardSubjectId);
+  if (!pool.length) return;
   const card = pool[cardIndex % pool.length];
   const box = document.getElementById('flashcardContainer');
   box.innerHTML = `
@@ -466,18 +495,17 @@ function renderFlashcard() {
   document.getElementById('fcNext').addEventListener('click', () => { cardIndex = (cardIndex + 1) % pool.length; cardFlipped = false; renderFlashcard(); });
 }
 
-// ===== СКИНЫ =====
 function renderSkins() {
   const grid = document.getElementById('skinsGrid');
   const filtered = skins.filter(s => skinGenderFilter === 'ALL' || s.gender === skinGenderFilter || s.gender === 'U');
   grid.innerHTML = filtered.map(skin => {
     const owned = state.ownedSkins.includes(skin.id);
     const equipped = state.activeSkin === skin.id;
-    const btnText = equipped ? 'Надето' : owned ? 'Надеть' : `Купить · ${skin.priceCoins} 🪙`;
+    const btnText = equipped ? 'Надето' : owned ? 'Надеть' : `Купить · ${skin.priceCoins}`;
     return `
       <div class="skin-card ${equipped ? 'equipped' : ''}">
-        <div class="skin-preview" style="background: linear-gradient(135deg, ${skin.accent}, #1b1036)">
-          <div class="skin-preview-inner">${skin.emoji}</div>
+        <div class="skin-preview" style="background: linear-gradient(135deg, ${skin.accent}, #1b1036); color:${skin.accent}">
+          <div class="skin-preview-inner">${ICONS.skin[skin.id] || ICONS.skin.starter}</div>
         </div>
         <div>
           <div class="skin-name">${skin.name}</div>

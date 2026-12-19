@@ -7,10 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <!-- ИЗОЛИРОВАННЫЙ СЛОЙ ДИЗАЙНА: меняйте только theme.css для смены стиля -->
   <link rel="stylesheet" href="./theme.css" />
   <link rel="stylesheet" href="./layout.css" />
   <link rel="stylesheet" href="./components.css" />
+  <style>
+    .ico { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; flex-shrink: 0; }
+    .ico-lg { width: 24px; height: 24px; }
+    .ico-xl { width: 32px; height: 32px; }
+    .hud-pill .ico { width: 15px; height: 15px; }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -18,7 +23,9 @@
     <aside class="sidebar">
       <div class="sidebar-top">
         <div class="brand">
-          <div class="brand-icon">О</div>
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
           <div class="brand-text">
             <b>ОГЭ Стратег</b>
             <span>RPG · ФИПИ 26/27</span>
@@ -27,15 +34,15 @@
 
         <nav class="nav" id="mainNav">
           <button class="nav-btn active" data-view="dash">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Дашборд</span>
           </button>
           <button class="nav-btn" data-view="trainer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>Тренажёр ОГЭ</span>
           </button>
           <button class="nav-btn" data-view="boss">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Босс-битвы</span>
           </button>
           <button class="nav-btn" data-view="cards">
@@ -69,14 +76,28 @@
     <div class="main">
       <header class="topbar">
         <div class="top-stats">
-          <div class="hud-pill gold" id="streakPill" title="Ударный режим">🔥 <span id="hudStreak">1</span> дн.</div>
-          <div class="hud-pill pink" title="Комбо-множитель">⚡ <span id="hudCombo">x1</span></div>
-          <div class="hud-pill indigo" title="Сердечки">❤️ <span id="hudHearts">5</span></div>
-          <div class="hud-pill gold" title="Монеты">🪙 <span id="hudCoins">120</span></div>
+          <div class="hud-pill gold" id="streakPill" title="Ударный режим">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2c.2 3.2-1.8 5.2-3.5 6.8C8.3 10.4 7 12.2 7 14.5 7 18.1 9.7 21 13 21c3.6 0 6-2.7 6-6.2 0-3.3-2-6.1-3.3-7.6-.4 1.5-1.1 2.4-2.1 2.8.8-2.4.7-5.5-.1-8z"/></svg>
+            <span id="hudStreak">1</span> дн.
+          </div>
+          <div class="hud-pill pink" title="Комбо-множитель">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <span id="hudCombo">x1</span>
+          </div>
+          <div class="hud-pill indigo" title="Сердечки">
+            <svg class="ico" viewBox="0 0 24 24" fill="#f43f5e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span id="hudHearts">5</span>
+          </div>
+          <div class="hud-pill gold" title="Монеты">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+            <span id="hudCoins">120</span>
+          </div>
         </div>
         <div class="user-chip">
           <span id="userName">Ученик · 9 класс</span>
-          <div class="user-ava" id="userAva">⚡</div>
+          <div class="user-ava" id="userAva">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          </div>
         </div>
       </header>
 
@@ -129,12 +150,18 @@
         <div class="trainer-toolbar">
           <div class="subject-tabs" id="subjectTabs"></div>
           <div class="mode-pills">
-            <button class="f-pill" id="btnGenMath" title="Бесконечный генератор задач ФИПИ">∞ Генератор</button>
-            <button class="f-pill" id="btnSprint" title="Спринт 60 секунд">⏱ 60 сек</button>
+            <button class="f-pill" id="btnGenMath" title="Бесконечный генератор задач ФИПИ">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+              Генератор
+            </button>
+            <button class="f-pill" id="btnSprint" title="Спринт 60 секунд">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3L2 6M22 6l-3-3M9 2h6"/></svg>
+              60 сек
+            </button>
           </div>
         </div>
         <div class="sprint-bar" id="sprintBar" style="display:none;">
-          <span>⏱ Спринт «Шпора за 60 сек»</span>
+          <span>Спринт «Шпора за 60 сек»</span>
           <b id="sprintTimer">60с</b>
           <span>Решено: <b id="sprintScore">0</b></span>
         </div>
@@ -167,10 +194,13 @@
           </div>
           <div class="booster-row">
             <div>
-              <b>❄️ Заморозка серии (Streak Freeze)</b>
+              <b>
+                <svg class="ico" style="color:#38bdf8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+                Заморозка серии (Streak Freeze)
+              </b>
               <p class="muted-text">Сохранит твой огонёк, если пропустишь 1 день подготовки.</p>
             </div>
-            <button class="pill-cta gold" id="btnBuyFreeze">Купить · 80 🪙</button>
+            <button class="pill-cta gold" id="btnBuyFreeze">Купить · 80</button>
           </div>
         </div>
 
@@ -196,15 +226,15 @@
             <p class="pro-sub">Безлимитные сердечки, все разборы «Ловушек ОГЭ», все Боссы и бесконечный генератор вариантов ФИПИ.</p>
 
             <ul class="pro-list">
-              <li>❤️ Бесконечные жизни — решай без пауз</li>
-              <li>🛡️ Все Босс-битвы и шпаргалки перед уроком</li>
-              <li>⚡ Двойные монеты на скины и рамки</li>
-              <li>📊 Точный прогноз оценки по всем предметам</li>
+              <li><svg class="ico" style="color:#f43f5e" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Бесконечные жизни — решай без пауз</li>
+              <li><svg class="ico" style="color:#e843f5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Все Босс-битвы и шпаргалки перед уроком</li>
+              <li><svg class="ico" style="color:#fbbf24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg> Двойные монеты на скины и рамки</li>
+              <li><svg class="ico" style="color:#6366f1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg> Точный прогноз оценки по всем предметам</li>
             </ul>
 
             <div class="pro-actions">
               <button class="btn-pro-main" id="btnActivatePro">Активировать PRO · 299 ₽</button>
-              <button class="btn-pro-parent" id="btnAskParents">👨‍👩‍👧 Попросить родителей оплатить PRO</button>
+              <button class="btn-pro-parent" id="btnAskParents">Попросить родителей оплатить PRO</button>
             </div>
             <div class="fb" id="proFb"></div>
           </div>
