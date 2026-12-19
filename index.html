@@ -2,755 +2,217 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ОГЭ Стратег — Dark Violet RPG Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ОГЭ Стратег — RPG Академия 2026/2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #120926;
-      --sidebar: #26174a;
-      --panel: #1b1036;
-      --panel-hi: #231545;
-      --border: rgba(167, 139, 250, 0.16);
-      --text: #f8fafc;
-      --muted: #9f93c4;
-
-      --gold: #fbbf24;
-      --gold-deep: #d97706;
-      --magenta: #e843f5;
-      --magenta-deep: #a21caf;
-      --indigo: #6366f1;
-      --indigo-deep: #4338ca;
-
-      --font-head: 'Manrope', sans-serif;
-      --font-ui: 'Inter', sans-serif;
-      --font-num: 'JetBrains Mono', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(700px circle at 10% 0%, rgba(232, 67, 245, 0.14), transparent 55%),
-        radial-gradient(600px circle at 90% 100%, rgba(99, 102, 241, 0.16), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      font-family: var(--font-ui);
-      display: flex;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ===== LAYOUT ===== */
-    .shell {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      width: 100%;
-      max-width: 1200px;
-      margin: 20px auto;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
-    }
-
-    /* ===== SIDEBAR ===== */
-    .sidebar {
-      background: linear-gradient(180deg, #2b1a54 0%, #1f123e 100%);
-      padding: 24px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0 8px 24px;
-    }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #f59e0b);
-      color: #1a0f33;
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
-    }
-    .brand-text b {
-      font-family: var(--font-head);
-      font-size: 16px;
-      display: block;
-      letter-spacing: -0.02em;
-    }
-    .brand-text span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-family: var(--font-ui);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 11px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: 0.2s;
-      text-align: left;
-    }
-    .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.04); }
-    .nav-btn.active {
-      background: linear-gradient(90deg, rgba(99,102,241,0.35), rgba(232,67,245,0.18));
-      border-color: rgba(232, 67, 245, 0.35);
-      color: #fff;
-      box-shadow: inset 3px 0 0 var(--magenta);
-    }
-    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-
-    /* Medal Card (bottom of sidebar) */
-    .medal-card {
-      margin-top: 24px;
-      background: linear-gradient(145deg, #3c2870, #25164a);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
-    }
-    .medal-ring {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--gold), var(--magenta), var(--indigo), var(--gold));
-      padding: 4px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 22px rgba(232, 67, 245, 0.35);
-    }
-    .medal-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #231445;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .medal-inner b {
-      font-family: var(--font-num);
-      font-size: 16px;
-      color: #fff;
-    }
-    .medal-inner span {
-      font-size: 10px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .medal-title {
-      font-family: var(--font-head);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    /* ===== MAIN AREA ===== */
-    .main {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      background: #1c1038;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-stats {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: var(--font-num);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .hud-pill.gold { color: var(--gold); border-color: rgba(251,191,36,0.35); }
-    .hud-pill.pink { color: var(--magenta); border-color: rgba(232,67,245,0.35); }
-    .hud-pill.indigo { color: #a5b4fc; border-color: rgba(99,102,241,0.4); }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .user-ava {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--magenta));
-      display: grid;
-      place-items: center;
-      color: #120926;
-      font-family: var(--font-head);
-      font-weight: 800;
-      font-size: 13px;
-    }
-
-    /* ===== VIEWS ===== */
-    .view { display: none; padding: 22px 24px; }
-    .view.active { display: block; animation: fade 0.2s ease; }
-
-    /* Dashboard Grid */
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 18px;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    }
-    .panel-title {
-      font-family: var(--font-head);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Ring Charts (like 61% / 47% in ref) */
-    .rings-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .ring-box {
-      background: rgba(255,255,255,0.025);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 12px;
-      text-align: center;
-    }
-    .ring-svg {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 10px;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-    .ring-svg svg { transform: rotate(-90deg); width: 96px; height: 96px; }
-    .ring-val {
-      position: absolute;
-      font-family: var(--font-num);
-      font-size: 19px;
-      font-weight: 800;
-    }
-    .ring-label {
-      font-family: var(--font-head);
-      font-size: 13.5px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .ring-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .pill-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: transparent;
-      font-family: var(--font-head);
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .pill-cta.gold {
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-    }
-    .pill-cta.gold:hover { background: var(--gold); color: #120926; }
-    .pill-cta.indigo {
-      color: #a5b4fc;
-      border: 1.5px solid var(--indigo);
-    }
-    .pill-cta.indigo:hover { background: var(--indigo); color: #fff; }
-
-    /* 3D Cylindrical League Bars (#01, #02, #03) */
-    .cyl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .cyl-track {
-      height: 36px;
-      background: #100822;
-      border-radius: 999px;
-      padding: 3px;
-      border: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-    .cyl-fill {
-      height: 100%;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      font-family: var(--font-num);
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #fff;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 4px 14px rgba(0,0,0,0.4);
-    }
-    .cyl-fill.c1 { width: 84%; background: linear-gradient(90deg, #4f46e5, #818cf8); }
-    .cyl-fill.c2 { width: 72%; background: linear-gradient(90deg, #c026d3, #f472b6); }
-    .cyl-fill.c3 { width: 58%; background: linear-gradient(90deg, #d97706, #fbbf24); color: #1a0f33; }
-
-    /* Neon Bordered Stat Cards (34% / 66%) */
-    .neon-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .ncard {
-      background: #140a2b;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-    .ncard.gold { border: 1.5px solid var(--gold); box-shadow: 0 0 18px rgba(251,191,36,0.12); }
-    .ncard.indigo { border: 1.5px solid var(--indigo); box-shadow: 0 0 18px rgba(99,102,241,0.15); }
-    .ncard b {
-      font-family: var(--font-num);
-      font-size: 24px;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .ncard p { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
-    .ncard button {
-      width: 100%;
-      padding: 7px;
-      border-radius: 999px;
-      border: none;
-      font-family: var(--font-head);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .ncard.gold button { background: var(--gold); color: #120926; }
-    .ncard.indigo button { background: var(--indigo); color: #fff; }
-
-    /* Equalizer Bars */
-    .eq-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .eq-col {
-      background: #140a2b;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .eq-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 6px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-    .eq-badge.b1 { background: var(--indigo); color: #fff; }
-    .eq-badge.b2 { background: var(--magenta); color: #fff; }
-    .eq-badge.b3 { background: var(--gold); color: #120926; }
-    .eq-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin-bottom: 8px;
-    }
-    .eq-seg { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.08); }
-    .eq-seg.on-i { background: var(--indigo); }
-    .eq-seg.on-m { background: var(--magenta); }
-    .eq-seg.on-g { background: var(--gold); }
-    .eq-pct { font-family: var(--font-num); font-size: 12px; font-weight: 800; }
-
-    /* ===== TASK VIEW ===== */
-    .task-wrap {
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .task-card {
-      background: linear-gradient(180deg, var(--panel-hi), var(--panel));
-      border: 1.5px solid rgba(232, 67, 245, 0.3);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 28px rgba(232,67,245,0.1);
-    }
-    .math-stage {
-      background: #100722;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin: 18px 0 20px;
-      display: flex;
-      justify-content: center;
-    }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      font-family: var(--font-num);
-      font-size: 28px;
-      font-weight: 800;
-    }
-    .frac .num { border-bottom: 2.5px solid #fff; padding: 0 14px 6px; }
-    .frac .den { padding-top: 6px; }
-    .frac sup { font-size: 0.6em; color: var(--gold); }
-
-    .opts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .opt {
-      background: #27184d;
-      border: 1.5px solid rgba(167,139,250,0.25);
-      color: #fff;
-      border-radius: 14px;
-      padding: 15px;
-      font-family: var(--font-num);
-      font-size: 19px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #0d061c;
-      transition: 0.1s;
-    }
-    .opt:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d061c; }
-    .opt.ok { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #120926; border-color: transparent; }
-    .opt.bad { background: linear-gradient(135deg, #e843f5, #be185d); color: #fff; border-color: transparent; }
-
-    .fb {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      display: none;
-    }
-    .fb.show { display: block; }
-    .fb.ok { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.45); }
-    .fb.bad { background: rgba(232,67,245,0.12); border: 1px solid rgba(232,67,245,0.45); }
-
-    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* ===== MOBILE ADAPTIVE ===== */
-    @media (max-width: 820px) {
-      .shell { grid-template-columns: 1fr; margin: 0; border-radius: 0; border: none; min-height: 100vh; }
-      .sidebar { padding: 12px 14px; flex-direction: row; align-items: center; }
-      .brand { padding: 0; }
-      .medal-card { display: none; }
-      .nav { flex-direction: row; gap: 4px; }
-      .nav-btn span { display: none; }
-      .nav-btn { padding: 9px; }
-      .dash-grid { grid-template-columns: 1fr; }
-      .view { padding: 16px; }
-    }
-  </style>
+  <!-- ИЗОЛИРОВАННЫЙ СЛОЙ ДИЗАЙНА: меняйте только theme.css для смены стиля -->
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
 </head>
 <body>
-
   <div class="shell">
-    <!-- SIDEBAR -->
+    <!-- Боковая навигация -->
     <aside class="sidebar">
-      <div>
+      <div class="sidebar-top">
         <div class="brand">
           <div class="brand-icon">О</div>
           <div class="brand-text">
             <b>ОГЭ Стратег</b>
-            <span>RPG Академия</span>
+            <span>RPG · ФИПИ 26/27</span>
           </div>
         </div>
 
-        <nav class="nav">
-          <button class="nav-btn active" onclick="switchView('dash', this)">
+        <nav class="nav" id="mainNav">
+          <button class="nav-btn active" data-view="dash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span>Дашборд</span>
           </button>
-          <button class="nav-btn" onclick="switchView('task', this)">
+          <button class="nav-btn" data-view="trainer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             <span>Тренажёр ОГЭ</span>
+          </button>
+          <button class="nav-btn" data-view="boss">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+            <span>Босс-битвы</span>
+          </button>
+          <button class="nav-btn" data-view="cards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>
+            <span>Флэш-карты</span>
+          </button>
+          <button class="nav-btn" data-view="skins">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>Гардероб</span>
+          </button>
+          <button class="nav-btn nav-pro" data-view="pro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/><path d="M19 19H5"/></svg>
+            <span>PRO Доступ</span>
           </button>
         </nav>
       </div>
 
+      <!-- Карточка уровня -->
       <div class="medal-card">
-        <div class="medal-ring">
+        <div class="medal-ring" id="sidebarSkinRing">
           <div class="medal-inner">
-            <b id="sideXp">2 450</b>
-            <span>XP · LVL 7</span>
+            <b id="sideXp">0</b>
+            <span id="sideLvl">XP · LVL 1</span>
           </div>
         </div>
-        <div class="medal-title">Лига: Золото</div>
+        <div class="medal-title" id="sideLeague">Лига: Бронза</div>
       </div>
     </aside>
 
-    <!-- MAIN -->
+    <!-- Основная область -->
     <div class="main">
       <header class="topbar">
         <div class="top-stats">
-          <div class="hud-pill gold">🔥 7 дн.</div>
-          <div class="hud-pill pink" id="comboHud">⚡ x3</div>
-          <div class="hud-pill indigo" id="heartsHud">❤️ 5</div>
+          <div class="hud-pill gold" id="streakPill" title="Ударный режим">🔥 <span id="hudStreak">1</span> дн.</div>
+          <div class="hud-pill pink" title="Комбо-множитель">⚡ <span id="hudCombo">x1</span></div>
+          <div class="hud-pill indigo" title="Сердечки">❤️ <span id="hudHearts">5</span></div>
+          <div class="hud-pill gold" title="Монеты">🪙 <span id="hudCoins">120</span></div>
         </div>
         <div class="user-chip">
-          <span>Артём · 9Б</span>
-          <div class="user-ava">А</div>
+          <span id="userName">Ученик · 9 класс</span>
+          <div class="user-ava" id="userAva">⚡</div>
         </div>
       </header>
 
-      <!-- VIEW 1: DASHBOARD -->
+      <!-- ЭКРАН 1: ДАШБОРД -->
       <section class="view active" id="view-dash">
         <div class="dash-grid">
-          <!-- Left Column -->
-          <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="col-stack">
             <div class="panel">
               <div class="panel-title">
-                <span>Прогноз оценки ОГЭ</span>
-                <span style="color:var(--gold)">Обновлено сегодня</span>
+                <span>Прогноз оценки ОГЭ (ФИПИ)</span>
+                <span class="accent-gold">Живой расчёт</span>
               </div>
-              <div class="rings-row">
-                <div class="ring-box">
-                  <div class="ring-svg">
-                    <svg viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#2c1c54" stroke-width="10"/>
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="98"/>
-                    </svg>
-                    <span class="ring-val" style="color:var(--gold)">61%</span>
-                  </div>
-                  <div class="ring-label">Математика</div>
-                  <div class="ring-sub">Оценка «4» · 18/31 б.</div>
-                  <button class="pill-cta gold" onclick="goTask()">Решать →</button>
-                </div>
-
-                <div class="ring-box">
-                  <div class="ring-svg">
-                    <svg viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#2c1c54" stroke-width="10"/>
-                      <circle cx="50" cy="50" r="40" fill="none" stroke="#6366f1" stroke-width="10" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="133"/>
-                    </svg>
-                    <span class="ring-val" style="color:#a5b4fc">47%</span>
-                  </div>
-                  <div class="ring-label">Русский язык</div>
-                  <div class="ring-sub">Оценка «3» · 15/33 б.</div>
-                  <button class="pill-cta indigo" onclick="goTask()">Решать →</button>
-                </div>
-              </div>
+              <div class="rings-row" id="forecastRings"></div>
             </div>
 
             <div class="panel">
-              <div class="panel-title"><span>Топ-3 · Золотая Лига</span><span style="color:var(--magenta)">До конца: 2д</span></div>
-              <div class="cyl-list">
-                <div class="cyl-track"><div class="cyl-fill c1"><span>#01 · Алиса К.</span><span>3 120 XP</span></div></div>
-                <div class="cyl-track"><div class="cyl-fill c2"><span>#02 · Артём (Ты)</span><span id="leagueXp">2 450 XP</span></div></div>
-                <div class="cyl-track"><div class="cyl-fill c3"><span>#03 · Максим В.</span><span>1 980 XP</span></div></div>
+              <div class="panel-title">
+                <span>Топ-3 · Недельная Лига</span>
+                <span class="accent-magenta" id="leagueName">Бронзовая</span>
               </div>
+              <div class="cyl-list" id="leagueList"></div>
             </div>
           </div>
 
-          <!-- Right Column -->
-          <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="col-stack">
             <div class="panel">
               <div class="panel-title"><span>Быстрые режимы</span></div>
               <div class="neon-cards">
                 <div class="ncard gold">
-                  <b style="color:var(--gold)">34%</b>
+                  <b class="accent-gold" id="mistakesCount">0</b>
                   <p>Очередь ошибок</p>
-                  <button onclick="goTask()">Исправить</button>
+                  <button id="btnMistakes">Исправить</button>
                 </div>
                 <div class="ncard indigo">
-                  <b style="color:#a5b4fc">66%</b>
-                  <p>Босс: Степени</p>
-                  <button onclick="goTask()">В бой</button>
+                  <b class="accent-indigo" id="bossProgress">0%</b>
+                  <p>Битва с Боссом</p>
+                  <button id="btnBossQuick">В бой</button>
                 </div>
               </div>
 
-              <div class="panel-title" style="margin-top:6px;"><span>Прокачка тем</span></div>
-              <div class="eq-grid">
-                <div class="eq-col">
-                  <span class="eq-badge b1">Алгебра</span>
-                  <div class="eq-bars">
-                    <div class="eq-seg"></div><div class="eq-seg"></div>
-                    <div class="eq-seg on-i"></div><div class="eq-seg on-i"></div><div class="eq-seg on-i"></div><div class="eq-seg on-i"></div><div class="eq-seg on-i"></div>
-                  </div>
-                  <span class="eq-pct">73%</span>
-                </div>
-                <div class="eq-col">
-                  <span class="eq-badge b2">Геомет.</span>
-                  <div class="eq-bars">
-                    <div class="eq-seg"></div><div class="eq-seg"></div><div class="eq-seg"></div><div class="eq-seg"></div>
-                    <div class="eq-seg on-m"></div><div class="eq-seg on-m"></div><div class="eq-seg on-m"></div>
-                  </div>
-                  <span class="eq-pct">36%</span>
-                </div>
-                <div class="eq-col">
-                  <span class="eq-badge b3">Русский</span>
-                  <div class="eq-bars">
-                    <div class="eq-seg"></div><div class="eq-seg"></div><div class="eq-seg"></div>
-                    <div class="eq-seg on-g"></div><div class="eq-seg on-g"></div><div class="eq-seg on-g"></div><div class="eq-seg on-g"></div>
-                  </div>
-                  <span class="eq-pct">51%</span>
-                </div>
-                <div class="eq-col">
-                  <span class="eq-badge b2">Информ.</span>
-                  <div class="eq-bars">
-                    <div class="eq-seg"></div>
-                    <div class="eq-seg on-m"></div><div class="eq-seg on-m"></div><div class="eq-seg on-m"></div><div class="eq-seg on-m"></div><div class="eq-seg on-m"></div><div class="eq-seg on-m"></div>
-                  </div>
-                  <span class="eq-pct">88%</span>
-                </div>
-              </div>
+              <div class="panel-title" style="margin-top: 8px;"><span>Прокачка предметов</span></div>
+              <div class="eq-grid" id="subjectsEqualizer"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: TASK -->
-      <section class="view" id="view-task">
+      <!-- ЭКРАН 2: ТРЕНАЖЁР ОГЭ -->
+      <section class="view" id="view-trainer">
+        <div class="trainer-toolbar">
+          <div class="subject-tabs" id="subjectTabs"></div>
+          <div class="mode-pills">
+            <button class="f-pill" id="btnGenMath" title="Бесконечный генератор задач ФИПИ">∞ Генератор</button>
+            <button class="f-pill" id="btnSprint" title="Спринт 60 секунд">⏱ 60 сек</button>
+          </div>
+        </div>
+        <div class="sprint-bar" id="sprintBar" style="display:none;">
+          <span>⏱ Спринт «Шпора за 60 сек»</span>
+          <b id="sprintTimer">60с</b>
+          <span>Решено: <b id="sprintScore">0</b></span>
+        </div>
         <div class="task-wrap">
-          <div class="task-card">
-            <div class="panel-title">
-              <span>Математика · Задание №8</span>
-              <span style="color:var(--gold)">+100 XP</span>
-            </div>
-            <h2 style="font-family:var(--font-head); font-size:20px; margin-bottom:4px;">Найди значение выражения</h2>
+          <div class="task-card" id="taskContainer"></div>
+        </div>
+      </section>
 
-            <div class="math-stage">
-              <div class="frac">
-                <span class="num">(2<sup>3</sup>)<sup>4</sup></span>
-                <span class="den">2<sup>9</sup></span>
-              </div>
-            </div>
+      <!-- ЭКРАН 3: БИТВА С БОССОМ -->
+      <section class="view" id="view-boss">
+        <div class="task-wrap">
+          <div class="panel boss-panel" id="bossContainer"></div>
+        </div>
+      </section>
 
-            <div class="opts">
-              <button class="opt" onclick="answer(this, 2)">2</button>
-              <button class="opt" onclick="answer(this, 4)">4</button>
-              <button class="opt" onclick="answer(this, 8)">8</button>
-              <button class="opt" onclick="answer(this, 16)">16</button>
-            </div>
+      <!-- ЭКРАН 4: ФЛЭШ-КАРТОЧКИ (QUIZLET) -->
+      <section class="view" id="view-cards">
+        <div class="subject-tabs" id="cardSubjectTabs"></div>
+        <div class="task-wrap">
+          <div class="panel" id="flashcardContainer"></div>
+        </div>
+      </section>
 
-            <div style="display:flex; gap:10px;">
-              <button class="pill-cta indigo" style="flex:1; justify-content:center; padding:11px;" onclick="switchView('dash', document.querySelectorAll('.nav-btn')[0])">← На дашборд</button>
-              <button class="pill-cta gold" style="flex:1; justify-content:center; padding:11px;" onclick="resetQ()">↻ Ещё раз</button>
+      <!-- ЭКРАН 5: ГАРДЕРОБ СКИНОВ + ЗАМОРОЗКА -->
+      <section class="view" id="view-skins">
+        <div class="panel" style="margin-bottom: 18px;">
+          <div class="panel-title">
+            <span>Бустеры и защита серии</span>
+            <span class="accent-gold">За монеты</span>
+          </div>
+          <div class="booster-row">
+            <div>
+              <b>❄️ Заморозка серии (Streak Freeze)</b>
+              <p class="muted-text">Сохранит твой огонёк, если пропустишь 1 день подготовки.</p>
             </div>
+            <button class="pill-cta gold" id="btnBuyFreeze">Купить · 80 🪙</button>
+          </div>
+        </div>
 
-            <div class="fb" id="fb"></div>
+        <div class="panel">
+          <div class="panel-title">
+            <span>Витрина скинов и рамок</span>
+            <div class="filter-pills" id="skinFilters">
+              <button class="f-pill active" data-gender="ALL">Все</button>
+              <button class="f-pill" data-gender="M">Мужские</button>
+              <button class="f-pill" data-gender="F">Женские</button>
+            </div>
+          </div>
+          <div class="skins-grid" id="skinsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН 6: PRO И ССЫЛКА РОДИТЕЛЯМ -->
+      <section class="view" id="view-pro">
+        <div class="task-wrap">
+          <div class="panel pro-panel">
+            <div class="pro-badge">ОГЭ СТРАТЕГ PRO · 2026/2027</div>
+            <h2 class="pro-title">Полный доступ до самого экзамена</h2>
+            <p class="pro-sub">Безлимитные сердечки, все разборы «Ловушек ОГЭ», все Боссы и бесконечный генератор вариантов ФИПИ.</p>
+
+            <ul class="pro-list">
+              <li>❤️ Бесконечные жизни — решай без пауз</li>
+              <li>🛡️ Все Босс-битвы и шпаргалки перед уроком</li>
+              <li>⚡ Двойные монеты на скины и рамки</li>
+              <li>📊 Точный прогноз оценки по всем предметам</li>
+            </ul>
+
+            <div class="pro-actions">
+              <button class="btn-pro-main" id="btnActivatePro">Активировать PRO · 299 ₽</button>
+              <button class="btn-pro-parent" id="btnAskParents">👨‍👩‍👧 Попросить родителей оплатить PRO</button>
+            </div>
+            <div class="fb" id="proFb"></div>
           </div>
         </div>
       </section>
     </div>
   </div>
 
-  <script>
-    let xp = 2450, hearts = 5, combo = 3, done = false;
-
-    function switchView(id, btn) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + id).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-    }
-
-    function goTask() {
-      switchView('task', document.querySelectorAll('.nav-btn')[1]);
-    }
-
-    function answer(btn, val) {
-      if (done) return;
-      const fb = document.getElementById('fb');
-      if (val === 8) {
-        done = true;
-        btn.classList.add('ok');
-        xp += 100; combo++;
-        document.getElementById('sideXp').textContent = xp.toLocaleString('ru-RU');
-        document.getElementById('leagueXp').textContent = xp.toLocaleString('ru-RU') + ' XP';
-        document.getElementById('comboHud').textContent = '⚡ x' + combo;
-        fb.className = 'fb show ok';
-        fb.innerHTML = '<b style="color:var(--gold)">Верно! +100 XP</b><br>Степень в степени перемножаем: (2³)⁴ = 2¹². При делении вычитаем: 12 − 9 = 3. Итого 2³ = 8.';
-      } else {
-        btn.classList.add('bad');
-        hearts = Math.max(0, hearts - 1);
-        combo = 1;
-        document.getElementById('heartsHud').textContent = '❤️ ' + hearts;
-        document.getElementById('comboHud').textContent = '⚡ x' + combo;
-        fb.className = 'fb show bad';
-        fb.innerHTML = '<b style="color:var(--magenta)">Ловушка ОГЭ!</b><br>Показатели за скобкой не складывают, а перемножают (3 × 4 = 12). Попробуй ещё раз!';
-      }
-    }
-
-    function resetQ() {
-      done = false;
-      document.querySelectorAll('.opt').forEach(b => b.classList.remove('ok', 'bad'));
-      document.getElementById('fb').className = 'fb';
-    }
-  </script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>

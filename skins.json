@@ -1,0 +1,82 @@
+[
+  {
+    "id": "starter",
+    "name": "Базовый неон",
+    "gender": "U",
+    "vibe": "Старт",
+    "rarity": "Common",
+    "priceCoins": 0,
+    "accent": "#fbbf24",
+    "emoji": "⚡"
+  },
+  {
+    "id": "cyber_m",
+    "name": "Неон-страйкер",
+    "gender": "M",
+    "vibe": "Игры",
+    "rarity": "Rare",
+    "priceCoins": 60,
+    "accent": "#22d3ee",
+    "emoji": "🥷"
+  },
+  {
+    "id": "cyber_f",
+    "name": "Глитч-хакер",
+    "gender": "F",
+    "vibe": "Игры",
+    "rarity": "Rare",
+    "priceCoins": 60,
+    "accent": "#f472b6",
+    "emoji": "🎧"
+  },
+  {
+    "id": "anime_m",
+    "name": "Клятва тени",
+    "gender": "M",
+    "vibe": "Аниме",
+    "rarity": "Epic",
+    "priceCoins": 110,
+    "accent": "#818cf8",
+    "emoji": "⚔️"
+  },
+  {
+    "id": "anime_f",
+    "name": "Звёздный оракул",
+    "gender": "F",
+    "vibe": "Аниме",
+    "rarity": "Epic",
+    "priceCoins": 110,
+    "accent": "#c084fc",
+    "emoji": "🔮"
+  },
+  {
+    "id": "blog_m",
+    "name": "Дроп-мейкер",
+    "gender": "M",
+    "vibe": "Блогеры",
+    "rarity": "Common",
+    "priceCoins": 45,
+    "accent": "#fb923c",
+    "emoji": "🧢"
+  },
+  {
+    "id": "acad_f",
+    "name": "Тёмный семестр",
+    "gender": "F",
+    "vibe": "Кино",
+    "rarity": "Rare",
+    "priceCoins": 75,
+    "accent": "#e2e8f0",
+    "emoji": "🕯️"
+  },
+  {
+    "id": "toon_f",
+    "name": "Лесная алхимик",
+    "gender": "F",
+    "vibe": "Мульты",
+    "rarity": "Rare",
+    "priceCoins": 75,
+    "accent": "#34d399",
+    "emoji": "🧪"
+  }
+]

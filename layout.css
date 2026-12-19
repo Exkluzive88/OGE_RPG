@@ -1,0 +1,75 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(700px circle at 10% 0%, var(--bg-glow-1), transparent 55%),
+    radial-gradient(600px circle at 90% 100%, var(--bg-glow-2), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  display: flex;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-shell);
+  overflow: hidden;
+  box-shadow: var(--shadow-shell);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, var(--sidebar-top) 0%, var(--sidebar-bottom) 100%);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border);
+}
+
+.main { display: flex; flex-direction: column; background: var(--bg); min-width: 0; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.view { display: none; padding: 22px 24px; }
+.view.active { display: block; animation: fadeIn 0.2s ease; }
+
+.dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+.col-stack { display: flex; flex-direction: column; gap: 18px; }
+.task-wrap { max-width: 580px; margin: 0 auto; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; margin: 0; border-radius: 0; border: none; min-height: 100vh; }
+  .sidebar { padding: 10px 12px; flex-direction: row; align-items: center; border-right: none; border-bottom: 1px solid var(--border); }
+  .sidebar-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { padding: 0 !important; }
+  .brand-text span { display: none; }
+  .medal-card { display: none; }
+  .nav { flex-direction: row !important; gap: 4px !important; }
+  .nav-btn span { display: none; }
+  .nav-btn { padding: 8px !important; width: auto !important; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .view { padding: 14px; }
+  .topbar { padding: 10px 14px; }
+}
