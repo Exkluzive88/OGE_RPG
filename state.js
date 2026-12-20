@@ -10,6 +10,7 @@ const DEFAULT_STATE = {
   hearts: 5,
   isPro: false,
   solvedIds: [],
+  completedLessons: [],
   mistakesQueue: [],
   bossesDefeated: 0,
   ownedSkins: ['starter'],
@@ -21,14 +22,26 @@ export let state = { ...DEFAULT_STATE };
 export async function initState() {
   const saved = await loadStorage();
   if (saved) state = { ...DEFAULT_STATE, ...saved };
+  if (!Array.isArray(state.completedLessons)) state.completedLessons = [];
   return state;
 }
 
 export function persistState() { saveStorage(state); }
 
+export function completeLesson(lessonId) {
+  if (!state.completedLessons.includes(lessonId)) {
+    state.completedLessons.push(lessonId);
+    state.xp += 150;
+    state.coins += 40;
+    persistState();
+    return true;
+  }
+  return false;
+}
+
 export function recordCorrect(task) {
   const bonus = Math.min(state.combo, 5);
-  const gainedXp = Math.round(task.xp * (1 + (bonus - 1) * 0.2));
+  const gainedXp = Math.round((task.xp || 100) * (1 + (bonus - 1) * 0.2));
   const gainedCoins = state.isPro ? 30 : 15;
   state.xp += gainedXp;
   state.coins += gainedCoins;

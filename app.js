@@ -1,4 +1,4 @@
-import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreakFreeze, persistState } from './state.js';
+import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreakFreeze, persistState, completeLesson } from './state.js';
 import { getLevelInfo, calcSubjectStats, buildLeagueTop } from './rpg.js';
 import { generateMathTask } from './math-generator.js';
 
@@ -90,6 +90,10 @@ let subjects = [];
 let tasks = [];
 let skins = [];
 let flashcards = [];
+let lessons = [];
+let studySubjectId = 'math';
+let activeLesson = null;
+let lessonStep = 'theory';
 
 let activeSubjectId = 'math';
 let cardSubjectId = 'math';
@@ -135,11 +139,12 @@ async function bootstrap() {
   await initState();
 
   try {
-    const [subjRes, taskRes, skinRes, cardRes] = await Promise.all([
+    const [subjRes, taskRes, skinRes, cardRes, lessRes] = await Promise.all([
       fetch('./subjects.json'),
       fetch('./tasks.json'),
       fetch('./skins.json'),
-      fetch('./flashcards.json')
+      fetch('./flashcards.json'),
+      fetch('./lessons.json').catch(() => null)
     ]);
 
     if (!subjRes.ok || !taskRes.ok) throw new Error('JSON load failed');
@@ -148,6 +153,7 @@ async function bootstrap() {
     tasks = await taskRes.json();
     skins = await skinRes.json();
     flashcards = await cardRes.json();
+    lessons = (lessRes && lessRes.ok) ? await lessRes.json() : [];
 
     renderAll();
   } catch (err) {
@@ -266,6 +272,7 @@ function switchView(viewId) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
 
   if (viewId === 'dash' && subjects.length) renderDashboard();
+  if (viewId === 'study' && subjects.length) { activeLesson = null; renderStudyTabs(); renderStudyMap(); }
   if (viewId === 'trainer' && subjects.length) { renderSubjectTabs(); renderTask(); }
   if (viewId === 'boss' && tasks.length) startBossBattle();
   if (viewId === 'cards' && flashcards.length) { renderCardTabs(); renderFlashcard(); }
@@ -625,6 +632,226 @@ function renderSkins() {
       renderSkins();
     });
   });
+}
+
+
+// ===== КАРТА КУРСА (DUOLINGO) + ТЕОРИЯ И ЭКЗАМЕН (ПОСТУПАЙ) =====
+function renderStudyTabs() {
+  const el = document.getElementById('studySubjectTabs');
+  if (!el) return;
+  el.innerHTML = subjects.map(s => `
+    <button class="subj-tab ${s.id === studySubjectId ? 'active' : ''}" data-ssubj="${s.id}">
+      ${ICONS[s.id] || ''} ${s.name}
+    </button>
+  `).join('');
+  el.querySelectorAll('.subj-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      studySubjectId = btn.dataset.ssubj;
+      activeLesson = null;
+      renderStudyTabs();
+      renderStudyMap();
+    });
+  });
+}
+
+function renderStudyMap() {
+  const mapBox = document.getElementById('studyMapContainer');
+  const lessBox = document.getElementById('studyLessonContainer');
+  mapBox.style.display = 'block';
+  lessBox.style.display = 'none';
+
+  const pool = lessons.filter(l => l.subject === studySubjectId);
+  if (!pool.length) {
+    mapBox.innerHTML = '<div class="panel"><p class="muted-text">Уроки для этого предмета скоро появятся.</p></div>';
+    return;
+  }
+
+  const doneCount = pool.filter(l => state.completedLessons.includes(l.id)).length;
+  mapBox.innerHTML = `
+    <div class="duo-module">
+      <div>
+        <b>${pool[0].module}</b>
+        <span>Пройдено уровней: ${doneCount} из ${pool.length}</span>
+      </div>
+      <span class="accent-gold" style="font-family:var(--font-num); font-weight:800;">${Math.round((doneCount / pool.length) * 100)}%</span>
+    </div>
+    <div class="duo-path">
+      ${pool.map((les, idx) => {
+        const isDone = state.completedLessons.includes(les.id);
+        const isCurrent = !isDone && idx === doneCount;
+        const cls = isDone ? 'done' : isCurrent ? 'current' : '';
+        return `
+          <div class="duo-node-wrap">
+            <button class="duo-node ${cls}" data-lesson-id="${les.id}">${isDone ? '✓' : idx + 1}</button>
+            <div class="duo-node-label">${les.title}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  mapBox.querySelectorAll('[data-lesson-id]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeLesson = lessons.find(l => l.id === btn.dataset.lessonId);
+      lessonStep = 'theory';
+      renderActiveLesson();
+    });
+  });
+}
+
+function renderActiveLesson() {
+  const mapBox = document.getElementById('studyMapContainer');
+  const lessBox = document.getElementById('studyLessonContainer');
+  mapBox.style.display = 'none';
+  lessBox.style.display = 'block';
+
+  const les = activeLesson;
+  const stepsHtml = `
+    <button class="step-btn ${lessonStep === 'theory' ? 'active' : ''}" data-step="theory" title="Теория">📖</button>
+    ${les.practice.map((t, i) => {
+      const solved = state.solvedIds.includes(t.id);
+      return `<button class="step-btn ${lessonStep === i ? 'active' : ''} ${solved ? 'solved' : ''}" data-step="${i}">${i + 1}</button>`;
+    }).join('')}
+  `;
+
+  let bodyHtml = '';
+  if (lessonStep === 'theory') {
+    bodyHtml = `
+      ${les.theory.map(b => `
+        <div class="theory-block">
+          <h3>${b.heading}</h3>
+          <ol class="theory-rules">${b.rules.map(r => `<li>${r}</li>`).join('')}</ol>
+          ${b.svg ? `<div class="theory-svg-box">${b.svg}</div>` : ''}
+        </div>
+      `).join('')}
+      <button class="btn-pro-main" style="width:100%;" id="btnStartPractice">Перейти к практике (как на ОГЭ) →</button>
+    `;
+  } else {
+    const task = les.practice[lessonStep];
+    if (task.type === 'input') {
+      bodyHtml = `
+        <div class="task-card">
+          <div class="panel-title"><span>ФИПИ · Задание ${lessonStep + 1}</span><span class="accent-gold">+${task.xp} XP</span></div>
+          <h3 class="task-question">${task.question}</h3>
+          ${task.expression ? `<div class="task-stage">${task.expression}</div>` : ''}
+          <div class="exam-input-wrap">
+            <input type="text" class="exam-input" id="examAnsInput" placeholder="Введи ответ..." autocomplete="off" />
+            <span class="exam-input-note">Как на экзамене: дробь через запятую, без лишних пробелов.</span>
+          </div>
+          <div class="task-actions">
+            <button class="pill-cta indigo" id="btnLessHint">${ICONS.hint} Подсказка</button>
+            <button class="pill-cta gold" id="btnCheckExam">Проверить ответ</button>
+          </div>
+          <div class="fb" id="lessFb"></div>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="task-card">
+          <div class="panel-title"><span>ФИПИ · Задание ${lessonStep + 1}</span><span class="accent-gold">+${task.xp} XP</span></div>
+          <h3 class="task-question">${task.question}</h3>
+          ${task.expression ? `<div class="task-stage">${task.expression}</div>` : ''}
+          <div class="opts">
+            ${task.options.map((opt, idx) => `<button class="opt" data-lidx="${idx}">${opt}</button>`).join('')}
+          </div>
+          <div class="task-actions">
+            <button class="pill-cta indigo" id="btnLessHint">${ICONS.hint} Подсказка</button>
+            <button class="pill-cta gold" id="btnLessNext">Дальше →</button>
+          </div>
+          <div class="fb" id="lessFb"></div>
+        </div>
+      `;
+    }
+  }
+
+  lessBox.innerHTML = `
+    <div class="panel">
+      <div class="lesson-head">
+        <div>
+          <b style="font-family:var(--font-head); font-size:17px;">${les.title}</b>
+          <div class="muted-text">${les.subtitle}</div>
+        </div>
+        <button class="f-pill" id="btnBackToMap">← К карте</button>
+      </div>
+      <div class="step-strip">${stepsHtml}</div>
+      ${bodyHtml}
+    </div>
+  `;
+
+  document.getElementById('btnBackToMap').addEventListener('click', renderStudyMap);
+  lessBox.querySelectorAll('.step-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      lessonStep = b.dataset.step === 'theory' ? 'theory' : Number(b.dataset.step);
+      renderActiveLesson();
+    });
+  });
+
+  if (lessonStep === 'theory') {
+    document.getElementById('btnStartPractice').addEventListener('click', () => {
+      lessonStep = 0;
+      renderActiveLesson();
+    });
+  } else {
+    const task = les.practice[lessonStep];
+    const fb = document.getElementById('lessFb');
+
+    const goNextOrFinish = () => {
+      if (lessonStep + 1 < les.practice.length) {
+        lessonStep++;
+        renderActiveLesson();
+      } else {
+        completeLesson(les.id);
+        renderHUD();
+        renderStudyMap();
+      }
+    };
+
+    document.getElementById('btnLessHint').addEventListener('click', () => {
+      fb.className = 'fb show hint';
+      fb.innerHTML = `<b class="accent-indigo">Подсказка:</b><br>${task.hint}`;
+    });
+
+    if (task.type === 'input') {
+      document.getElementById('btnCheckExam').addEventListener('click', (e) => {
+        const raw = document.getElementById('examAnsInput').value.trim().toLowerCase().replace('.', ',');
+        const expected = String(task.answer).trim().toLowerCase().replace('.', ',');
+        if (raw === expected) {
+          spawnSparks(e.clientX, e.clientY);
+          const { gainedXp, gainedCoins } = recordCorrect(task);
+          renderHUD();
+          fb.className = 'fb show ok';
+          fb.innerHTML = `<b class="accent-gold">Верно! +${gainedXp} XP и +${gainedCoins} монет</b><br>${task.explanation}<br><button class="pill-cta gold" style="margin-top:10px;" id="btnAfterInputNext">Дальше →</button>`;
+          document.getElementById('btnAfterInputNext').addEventListener('click', goNextOrFinish);
+        } else {
+          recordWrong(task);
+          renderHUD();
+          fb.className = 'fb show bad';
+          fb.innerHTML = `<b class="accent-magenta">Неверно!</b> Попробуй ещё раз или нажми «Подсказка».`;
+        }
+      });
+    } else {
+      lessBox.querySelectorAll('[data-lidx]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(btn.dataset.lidx);
+          if (idx === task.correctIndex) {
+            btn.classList.add('ok');
+            spawnSparks(e.clientX, e.clientY);
+            const { gainedXp, gainedCoins } = recordCorrect(task);
+            renderHUD();
+            fb.className = 'fb show ok';
+            fb.innerHTML = `<b class="accent-gold">Верно! +${gainedXp} XP и +${gainedCoins} монет</b><br>${task.explanation}`;
+          } else {
+            btn.classList.add('bad');
+            recordWrong(task);
+            renderHUD();
+            fb.className = 'fb show bad';
+            fb.innerHTML = `<b class="accent-magenta">Ошибка!</b> ${task.hint}`;
+          }
+        });
+      });
+      document.getElementById('btnLessNext').addEventListener('click', goNextOrFinish);
+    }
+  }
 }
 
 bootstrap();

@@ -61,7 +61,7 @@
           </div>
           <div class="brand-text">
             <b>ОГЭ Стратег</b>
-            <span>RPG · ФИПИ 26/27</span>
+            <span>Тренажёр ОГЭ 2027 · ФИПИ</span>
           </div>
         </div>
 
@@ -69,6 +69,10 @@
           <button class="nav-btn active" data-view="dash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             <span>Дашборд</span>
+          </button>
+          <button class="nav-btn" data-view="study">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Карта курса</span>
           </button>
           <button class="nav-btn" data-view="trainer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -176,6 +180,13 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- ЭКРАН 1.5: КАРТА КУРСА (DUOLINGO) + ТЕОРИЯ И ПРАКТИКА (ПОСТУПАЙ) -->
+      <section class="view" id="view-study">
+        <div class="subject-tabs" id="studySubjectTabs" style="margin-bottom:18px;"></div>
+        <div id="studyMapContainer"></div>
+        <div id="studyLessonContainer" style="display:none;"></div>
       </section>
 
       <!-- ЭКРАН 2: ТРЕНАЖЁР ОГЭ -->
