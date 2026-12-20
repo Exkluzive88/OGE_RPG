@@ -5,7 +5,7 @@
     "shortName": "Матем.",
     "color": "#FACC15",
     "maxPoints": 31,
-    "gradeThresholds": {
+    "grades": {
       "3": 8,
       "4": 15,
       "5": 22
@@ -17,7 +17,7 @@
     "shortName": "Русский",
     "color": "#8B5CF6",
     "maxPoints": 38,
-    "gradeThresholds": {
+    "grades": {
       "3": 15,
       "4": 23,
       "5": 30
@@ -29,7 +29,7 @@
     "shortName": "Обществ.",
     "color": "#E879F9",
     "maxPoints": 32,
-    "gradeThresholds": {
+    "grades": {
       "3": 12,
       "4": 20,
       "5": 27
@@ -41,7 +41,7 @@
     "shortName": "Информ.",
     "color": "#38BDF8",
     "maxPoints": 21,
-    "gradeThresholds": {
+    "grades": {
       "3": 5,
       "4": 11,
       "5": 16
