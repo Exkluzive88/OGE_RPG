@@ -728,3 +728,189 @@
   border: 1.5px solid rgba(250, 204, 21, 0.65);
   box-shadow: 0 16px 38px rgba(250, 204, 21, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
+
+
+/* ===== КНОПКА ПРОФИЛЯ, МАГАЗИН МОНЕТ, ПАРТНЁРЫ, ПОДВАЛ И МОДАЛКИ ===== */
+.user-chip-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 6px 4px 14px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.user-chip-btn:hover { border-color: var(--gold); background: rgba(250, 204, 21, 0.08); }
+
+.coin-packs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 680px) { .coin-packs { grid-template-columns: 1fr; } }
+.coin-pack {
+  position: relative;
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+.coin-pack.popular {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.16);
+}
+.pack-tag {
+  position: absolute; top: -9px; right: 12px;
+  background: linear-gradient(135deg, #FACC15, #EAB308);
+  color: #140D24; font-size: 10px; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
+}
+.coin-pack b { font-family: var(--font-num); font-size: 16px; }
+.coin-pack span { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.partner-card {
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.partner-card b { font-family: var(--font-head); font-size: 14px; color: #fff; }
+.partner-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.partner-tag { font-size: 10px; color: var(--cyan); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Подвал */
+.app-footer {
+  margin-top: 28px;
+  padding: 20px 24px 26px;
+  border-top: 1px solid var(--border);
+  background: rgba(16, 10, 31, 0.55);
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.footer-socials { display: flex; gap: 8px; }
+.social-pill {
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  transition: 0.18s;
+}
+.social-pill.vk { background: #0077FF; }
+.social-pill.tg { background: #229ED9; }
+.social-pill:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+.footer-legal {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.legal-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-link:hover { color: #fff; }
+
+/* Модалки */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 4, 18, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel));
+  border: 1.5px solid var(--border-hi);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.7);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.modal-head b { font-family: var(--font-head); font-size: 17px; }
+.modal-close {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.auth-stack { display: flex; flex-direction: column; gap: 10px; }
+.auth-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  font-family: var(--font-head);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.auth-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.auth-btn.vk { background: #0077FF; }
+.auth-btn.yandex { background: #FC3F1D; }
+.auth-btn.tg { background: #229ED9; }
+.auth-btn.sbp { background: linear-gradient(135deg, #16A34A, #0D9488); }
+.auth-btn.card { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+
+.auth-divider {
+  text-align: center;
+  margin: 14px 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.auth-quick { display: flex; flex-direction: column; gap: 8px; }
+.legal-body {
+  font-size: 12.5px;
+  color: #CBD5E1;
+  line-height: 1.55;
+  max-height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

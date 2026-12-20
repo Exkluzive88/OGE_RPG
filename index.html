@@ -140,12 +140,12 @@
             <span id="hudCoins">120</span>
           </div>
         </div>
-        <div class="user-chip">
-          <span id="userName">Ученик · 9 класс</span>
+        <button class="user-chip user-chip-btn" id="btnOpenAuth" title="Войти и сохранить прогресс">
+          <span id="userName">Войти · Профиль</span>
           <div class="user-ava" id="userAva">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
           </div>
-        </div>
+        </button>
       </header>
 
       <!-- ЭКРАН 1: ДАШБОРД -->
@@ -239,8 +239,32 @@
         </div>
       </section>
 
-      <!-- ЭКРАН 5: ГАРДЕРОБ СКИНОВ + ЗАМОРОЗКА -->
+      <!-- ЭКРАН 5: ГАРДЕРОБ СКИНОВ + МАГАЗИН МОНЕТ + ЗАМОРОЗКА -->
       <section class="view" id="view-skins">
+        <div class="panel" style="margin-bottom: 18px;">
+          <div class="panel-title">
+            <span>Пополнить монеты</span>
+            <span class="accent-gold">СБП · Карта · VK Pay</span>
+          </div>
+          <div class="coin-packs" id="coinPacks">
+            <div class="coin-pack">
+              <b class="accent-gold">100 монет</b>
+              <span>Хватит на редкий скин</span>
+              <button class="pill-cta gold" data-buy-coins="100" data-price="49">49 ₽</button>
+            </div>
+            <div class="coin-pack popular">
+              <span class="pack-tag">Хит</span>
+              <b class="accent-gold">300 монет</b>
+              <span>+50 бонусом · Эпический скин</span>
+              <button class="pill-cta gold" data-buy-coins="350" data-price="119">119 ₽</button>
+            </div>
+            <div class="coin-pack">
+              <b class="accent-gold">750 монет</b>
+              <span>Вся коллекция + заморозка</span>
+              <button class="pill-cta gold" data-buy-coins="750" data-price="249">249 ₽</button>
+            </div>
+          </div>
+        </div>
         <div class="panel" style="margin-bottom: 18px;">
           <div class="panel-title">
             <span>Бустеры и защита серии</span>
@@ -287,13 +311,90 @@
             </ul>
 
             <div class="pro-actions">
-              <button class="btn-pro-main" id="btnActivatePro">Активировать PRO · 299 ₽</button>
-              <button class="btn-pro-parent" id="btnAskParents">Попросить родителей оплатить PRO</button>
+              <button class="btn-pro-main" id="btnActivatePro">Оплатить самому (СБП / Карта) · 299 ₽</button>
+              <button class="btn-pro-parent" id="btnAskParents">Отправить ссылку родителям</button>
             </div>
             <div class="fb" id="proFb"></div>
           </div>
+
+          <div class="panel" style="margin-top: 18px;">
+            <div class="panel-title">
+              <span>Полезные бонусы от партнёров</span>
+              <span class="muted-text" style="margin:0;">Реклама</span>
+            </div>
+            <div class="partner-grid" id="partnerGrid"></div>
+          </div>
         </div>
       </section>
+
+      <!-- ПОДВАЛ ПО ЗАКОНУ РФ + СООБЩЕСТВА -->
+      <footer class="app-footer">
+        <div class="footer-top">
+          <div>
+            <b>ОГЭ 2027 · AppLab</b>
+            <p class="muted-text">Независимый образовательный тренажёр по открытым материалам ФИПИ.</p>
+          </div>
+          <div class="footer-socials">
+            <a href="https://vk.ru/applab_tools" target="_blank" rel="noopener noreferrer" class="social-pill vk">ВКонтакте</a>
+            <a href="https://t.me/applab_tools" target="_blank" rel="noopener noreferrer" class="social-pill tg">Telegram</a>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <button class="legal-link" data-legal="privacy">Политика конфиденциальности (152-ФЗ)</button>
+          <button class="legal-link" data-legal="offer">Пользовательское соглашение и оферта</button>
+          <button class="legal-link" data-legal="details">Реквизиты и реклама</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА АВТОРИЗАЦИИ -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <b>Вход и сохранение прогресса</b>
+        <button class="modal-close" data-close-modal="authModal">✕</button>
+      </div>
+      <p class="muted-text" style="margin-bottom:14px;">Войди через удобный сервис, чтобы сохранить XP, скины и пройденные уроки на всех устройствах.</p>
+      <div class="auth-stack">
+        <button class="auth-btn vk" data-auth-provider="vk">Войти через VK ID</button>
+        <button class="auth-btn yandex" data-auth-provider="yandex">Войти через Яндекс ID</button>
+        <button class="auth-btn tg" data-auth-provider="tg">Войти через Telegram</button>
+      </div>
+      <div class="auth-divider"><span>или быстрый профиль</span></div>
+      <div class="auth-quick">
+        <input type="text" class="exam-input" id="quickNameInput" placeholder="Твоё имя (например, Артём)" />
+        <button class="pill-cta gold" id="btnSaveQuickName" style="width:100%; padding:11px;">Сохранить профиль</button>
+      </div>
+      <button class="legal-link" id="btnLogout" style="margin-top:12px; display:none;">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ОПЛАТЫ (УЧЕНИК / СБП / КАРТА / РОДИТЕЛИ) -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <b id="payModalTitle">Оплата</b>
+        <button class="modal-close" data-close-modal="payModal">✕</button>
+      </div>
+      <p class="muted-text" id="payModalDesc" style="margin-bottom:14px;"></p>
+      <div class="auth-stack">
+        <button class="auth-btn sbp" data-pay-method="sbp">Оплатить через СБП (быстро по QR)</button>
+        <button class="auth-btn card" data-pay-method="card">Банковская карта (Мир / Visa / MC)</button>
+        <button class="auth-btn vk" data-pay-method="vkpay">VK Pay / Telegram Stars</button>
+      </div>
+      <p class="muted-text" style="margin-top:12px; font-size:11px;">Нажимая «Оплатить», вы соглашаетесь с условиями публичной оферты. Чек отправляется автоматически по 54-ФЗ.</p>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ЮРИДИЧЕСКОЙ ИНФОРМАЦИИ -->
+  <div class="modal-backdrop" id="legalModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <b id="legalModalTitle">Документ</b>
+        <button class="modal-close" data-close-modal="legalModal">✕</button>
+      </div>
+      <div id="legalModalBody" class="legal-body"></div>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreakFreeze, persistState, completeLesson } from './state.js';
+import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreakFreeze, persistState, completeLesson, setAuthProfile, logoutProfile, addCoins } from './state.js';
 import { getLevelInfo, calcSubjectStats, buildLeagueTop } from './rpg.js';
 import { generateMathTask } from './math-generator.js';
 
@@ -135,6 +135,7 @@ function spawnSparks(x, y, colors = ['#fbbf24', '#e843f5', '#6366f1', '#34d399']
 async function bootstrap() {
   bindNavigation();
   bindControls();
+  initV2Modules();
 
   await initState();
 
@@ -217,15 +218,20 @@ function bindControls() {
     }
   });
 
-  document.getElementById('btnActivatePro').addEventListener('click', (e) => {
-    state.isPro = true;
-    state.hearts = 99;
-    persistState();
-    renderHUD();
-    spawnSparks(e.clientX, e.clientY);
-    const fb = document.getElementById('proFb');
-    fb.className = 'fb show ok';
-    fb.innerHTML = '<b class="accent-gold">PRO активирован (демо-режим)!</b><br>Бесконечные сердечки и двойные монеты включены.';
+  document.getElementById('btnActivatePro').addEventListener('click', () => {
+    openPayModal({
+      title: 'ОГЭ 2027 PRO · 299 ₽',
+      desc: 'Безлимитные сердечки, все Босс-битвы и повышенные награды до конца учебного года.',
+      onSuccess: () => {
+        state.isPro = true;
+        state.hearts = 99;
+        persistState();
+        renderHUD();
+        const fb = document.getElementById('proFb');
+        fb.className = 'fb show ok';
+        fb.innerHTML = '<b class="accent-gold">PRO активирован!</b><br>Бесконечные сердечки и повышенные монеты включены.';
+      }
+    });
   });
 
   document.getElementById('btnAskParents').addEventListener('click', () => {
@@ -314,11 +320,11 @@ function renderHUD() {
 
 function renderDashboard() {
   const ringsEl = document.getElementById('forecastRings');
-  ringsEl.innerHTML = subjects.slice(0, 2).map((subj, idx) => {
+  ringsEl.innerHTML = subjects.map((subj, idx) => {
     const st = calcSubjectStats(subj, tasks, state.solvedIds);
     const dashOffset = Math.round(251 - (251 * st.pct) / 100);
-    const color = idx === 0 ? 'var(--gold)' : 'var(--indigo)';
-    const btnClass = idx === 0 ? 'gold' : 'indigo';
+    const color = subj.color || (idx % 2 === 0 ? 'var(--gold)' : 'var(--indigo)');
+    const btnClass = idx % 2 === 0 ? 'gold' : 'indigo';
     return `
       <div class="ring-box">
         <div class="ring-svg">
@@ -496,7 +502,7 @@ function startBossBattle() {
 function renderBoss() {
   const box = document.getElementById('bossContainer');
   if (bossHp <= 0) {
-    state.coins += 100;
+    state.coins += 15;
     state.xp += 250;
     state.bossesDefeated++;
     persistState();
@@ -506,7 +512,7 @@ function renderBoss() {
       <div style="text-align:center; padding:24px 10px;">
         <div style="margin-bottom:14px;">${ICONS.trophy}</div>
         <h2 style="font-family:var(--font-head); font-size:24px; margin-bottom:8px;">Босс повержен!</h2>
-        <p class="muted-text" style="margin-bottom:20px;">Награда: <b class="accent-gold">+250 XP</b> и <b class="accent-gold">+100 монет</b>.</p>
+        <p class="muted-text" style="margin-bottom:20px;">Награда: <b class="accent-gold">+250 XP</b> и <b class="accent-gold">+15 монет</b>.</p>
         <button class="pill-cta gold" id="btnBossAgain">Сразиться снова</button>
       </div>
     `;
@@ -871,6 +877,149 @@ function renderActiveLesson() {
       document.getElementById('btnLessNext').addEventListener('click', goNextOrFinish);
     }
   }
+}
+
+
+// ===== ПАРТНЁРСКИЕ ОФФЕРЫ (ВСТАВЬ СВОИ ССЫЛКИ С PAMPADU / ADMITAD) =====
+const PARTNER_OFFERS = [
+  {
+    tag: 'Онлайн-школа · 0 ₽',
+    title: 'Бесплатный вводный урок по ОГЭ',
+    desc: 'Разбери сложные задания 2-й части с преподавателем и получи план подготовки.',
+    cta: 'Записаться бесплатно →',
+    url: 'https://t.me/applab_tools' // Замени на партнёрскую ссылку (Фоксфорд / Умскул / Skysmart)
+  },
+  {
+    tag: 'Карта 14+ · Кэшбэк',
+    title: 'Молодёжная карта с кэшбэком до 30%',
+    desc: 'Бесплатное обслуживание с 14 лет, яркий дизайн и кэшбэк на игры и фастфуд.',
+    cta: 'Оформить карту →',
+    url: 'https://t.me/applab_tools' // Замени на CPA-ссылку (trk.ppdu.ru / Пампаду)
+  }
+];
+
+const LEGAL_DOCS = {
+  privacy: {
+    title: 'Политика конфиденциальности (152-ФЗ)',
+    html: '<p>Приложение «ОГЭ 2027» (AppLab) уважает право пользователей на конфиденциальность. Игровой прогресс (XP, пройденные уроки, скины) хранится локально в браузере или в облачном хранилище выбранной платформы (VK / Telegram).</p><p>Мы не передаём персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ. По вопросам удаления данных: <a href="https://t.me/applab_tools" target="_blank" style="color:var(--gold);">t.me/applab_tools</a>.</p>'
+  },
+  offer: {
+    title: 'Пользовательское соглашение и оферта',
+    html: '<p>Сервис «ОГЭ 2027» предоставляет доступ к интерактивному тренажёру, теории и виртуальным игровым предметам (монетам и скинам). Базовый функционал бесплатен.</p><p>Оплата PRO-доступа и пакетов монет осуществляется через защищённые платёжные шлюзы с выдачей электронного чека по 54-ФЗ. Возврат средств за неоказанные цифровые услуги регулируется Законом «О защите прав потребителей».</p>'
+  },
+  details: {
+    title: 'Реквизиты и маркировка рекламы',
+    html: '<p><b>Проект:</b> AppLab · ОГЭ 2027</p><p><b>Статус:</b> Самозанятый / ИП (укажите ФИО и ИНН перед запуском приёма платежей)</p><p><b>Сообщества:</b> <a href="https://vk.ru/applab_tools" target="_blank" style="color:var(--gold);">vk.ru/applab_tools</a> · <a href="https://t.me/applab_tools" target="_blank" style="color:var(--gold);">t.me/applab_tools</a></p><p>Партнёрские предложения в разделе «Бонусы» являются рекламой (ст. 18.1 ФЗ «О рекламе»).</p>'
+  }
+};
+
+let pendingPayment = null;
+
+function openPayModal(cfg) {
+  pendingPayment = cfg;
+  document.getElementById('payModalTitle').textContent = cfg.title;
+  document.getElementById('payModalDesc').textContent = cfg.desc;
+  document.getElementById('payModal').classList.add('open');
+}
+
+function initV2Modules() {
+  // Партнёры
+  const pGrid = document.getElementById('partnerGrid');
+  if (pGrid) {
+    pGrid.innerHTML = PARTNER_OFFERS.map(o => `
+      <div class="partner-card">
+        <div>
+          <span class="partner-tag">${o.tag}</span>
+          <b style="display:block; margin:4px 0;">${o.title}</b>
+          <p>${o.desc}</p>
+        </div>
+        <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="pill-cta indigo" style="text-decoration:none;">${o.cta}</a>
+      </div>
+    `).join('');
+  }
+
+  // Пакеты монет
+  document.querySelectorAll('[data-buy-coins]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const amount = Number(btn.dataset.buyCoins);
+      const price = Number(btn.dataset.price);
+      openPayModal({
+        title: `Пакет ${amount} монет · ${price} ₽`,
+        desc: 'Монеты мгновенно зачислятся на баланс для покупки скинов и заморозки серии.',
+        onSuccess: () => {
+          addCoins(amount);
+          renderHUD();
+          renderSkins();
+        }
+      });
+    });
+  });
+
+  // Кнопки выбора способа оплаты (здесь подключается реальный редирект ЮKassa / Robokassa / VK Pay)
+  document.querySelectorAll('[data-pay-method]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      if (pendingPayment && pendingPayment.onSuccess) {
+        pendingPayment.onSuccess();
+        spawnSparks(e.clientX, e.clientY);
+      }
+      document.getElementById('payModal').classList.remove('open');
+    });
+  });
+
+  // Модалка авторизации
+  document.getElementById('btnOpenAuth').addEventListener('click', () => {
+    document.getElementById('quickNameInput').value = state.authProvider ? state.userName : '';
+    document.getElementById('btnLogout').style.display = state.authProvider ? 'inline-block' : 'none';
+    document.getElementById('authModal').classList.add('open');
+  });
+
+  document.querySelectorAll('[data-auth-provider]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const prov = btn.dataset.authProvider;
+      const labels = { vk: 'VK · Ученик', yandex: 'Яндекс · Ученик', tg: 'Telegram · Ученик' };
+      setAuthProfile(prov, labels[prov]);
+      renderHUD();
+      spawnSparks(e.clientX, e.clientY);
+      document.getElementById('authModal').classList.remove('open');
+    });
+  });
+
+  document.getElementById('btnSaveQuickName').addEventListener('click', (e) => {
+    const val = document.getElementById('quickNameInput').value.trim();
+    if (!val) return;
+    setAuthProfile('email', val);
+    renderHUD();
+    spawnSparks(e.clientX, e.clientY);
+    document.getElementById('authModal').classList.remove('open');
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', () => {
+    logoutProfile();
+    renderHUD();
+    document.getElementById('authModal').classList.remove('open');
+  });
+
+  // Юридические документы
+  document.querySelectorAll('[data-legal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const doc = LEGAL_DOCS[btn.dataset.legal];
+      document.getElementById('legalModalTitle').textContent = doc.title;
+      document.getElementById('legalModalBody').innerHTML = doc.html;
+      document.getElementById('legalModal').classList.add('open');
+    });
+  });
+
+  // Закрытие всех модалок
+  document.querySelectorAll('[data-close-modal]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(btn.dataset.closeModal).classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bg => {
+    bg.addEventListener('click', (e) => {
+      if (e.target === bg) bg.classList.remove('open');
+    });
+  });
 }
 
 bootstrap();
