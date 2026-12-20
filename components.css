@@ -675,3 +675,56 @@
   box-shadow: 0 0 18px rgba(250, 204, 21, 0.2);
 }
 .exam-input-note { font-size: 12px; color: var(--muted); }
+
+
+/* ===== НОВЫЙ НЕОНОВЫЙ ЛОГОТИП ===== */
+.brand-icon.neon-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(56, 189, 248, 0.18));
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ===== 3D ГРАФИЧЕСКИЙ ПЕРЕВОРОТ ФЛЭШ-КАРТОЧЕК ===== */
+.fc-scene {
+  perspective: 1200px;
+  width: 100%;
+  margin-bottom: 18px;
+}
+.fc-card {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.fc-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.fc-front {
+  background: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24), transparent 70%), var(--stage-bg);
+  border: 1.5px solid rgba(139, 92, 246, 0.55);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.fc-back {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.2), transparent 70%), #18102C;
+  border: 1.5px solid rgba(250, 204, 21, 0.65);
+  box-shadow: 0 16px 38px rgba(250, 204, 21, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}

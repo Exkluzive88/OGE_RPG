@@ -231,7 +231,7 @@ function bindControls() {
   document.getElementById('btnAskParents').addEventListener('click', () => {
     const mathSubj = subjects.find(s => s.id === 'math');
     const grade = mathSubj ? calcSubjectStats(mathSubj, tasks, state.solvedIds).grade : '4';
-    const text = `Мам/пап, я готовлюсь к ОГЭ в тренажёре «ОГЭ Стратег». Уже набрал ${state.xp} XP, решил ${state.solvedIds.length} заданий (прогноз по математике: оценка «${grade}»). Открой мне полный PRO-доступ до экзамена за 299 ₽: ${window.location.href}`;
+    const text = `Мам/пап, я готовлюсь к ОГЭ в тренажёре «ОГЭ 2027». Уже набрал ${state.xp} XP, решил ${state.solvedIds.length} заданий (прогноз по математике: оценка «${grade}»). Открой мне полный PRO-доступ до экзамена за 299 ₽: ${window.location.href}`;
     if (navigator.clipboard) navigator.clipboard.writeText(text);
     const fb = document.getElementById('proFb');
     fb.className = 'fb show hint';
@@ -581,16 +581,27 @@ function renderFlashcard() {
       <span>Флэш-карточка ${(cardIndex % pool.length) + 1} / ${pool.length}</span>
       <span class="accent-gold">Нажми, чтобы перевернуть</span>
     </div>
-    <div class="flashcard" id="fcFlip">
-      <div class="flashcard-side">${cardFlipped ? 'Ответ / Правило' : 'Вопрос / Термин'}</div>
-      <div class="flashcard-body ${cardFlipped ? 'answer' : ''}">${cardFlipped ? card.back : card.front}</div>
+    <div class="fc-scene">
+      <div class="fc-card ${cardFlipped ? 'is-flipped' : ''}" id="fcFlip">
+        <div class="fc-face fc-front">
+          <div class="flashcard-side">Вопрос / Термин</div>
+          <div class="flashcard-body">${card.front}</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="flashcard-side" style="color:var(--gold);">Ответ / Правило</div>
+          <div class="flashcard-body answer">${card.back}</div>
+        </div>
+      </div>
     </div>
     <div class="task-actions">
       <button class="pill-cta indigo" id="fcPrev">← Назад</button>
       <button class="pill-cta gold" id="fcNext">Следующая →</button>
     </div>
   `;
-  document.getElementById('fcFlip').addEventListener('click', () => { cardFlipped = !cardFlipped; renderFlashcard(); });
+  document.getElementById('fcFlip').addEventListener('click', (e) => {
+    cardFlipped = !cardFlipped;
+    e.currentTarget.classList.toggle('is-flipped', cardFlipped);
+  });
   document.getElementById('fcPrev').addEventListener('click', () => { cardIndex = (cardIndex - 1 + pool.length) % pool.length; cardFlipped = false; renderFlashcard(); });
   document.getElementById('fcNext').addEventListener('click', () => { cardIndex = (cardIndex + 1) % pool.length; cardFlipped = false; renderFlashcard(); });
 }
@@ -666,29 +677,37 @@ function renderStudyMap() {
     return;
   }
 
-  const doneCount = pool.filter(l => state.completedLessons.includes(l.id)).length;
-  mapBox.innerHTML = `
-    <div class="duo-module">
-      <div>
-        <b>${pool[0].module}</b>
-        <span>Пройдено уровней: ${doneCount} из ${pool.length}</span>
+  const modules = [...new Set(pool.map(l => l.module))];
+  let globalIdx = 0;
+  const totalDone = pool.filter(l => state.completedLessons.includes(l.id)).length;
+
+  mapBox.innerHTML = modules.map(modName => {
+    const modLessons = pool.filter(l => l.module === modName);
+    const modDone = modLessons.filter(l => state.completedLessons.includes(l.id)).length;
+    return `
+      <div class="duo-module">
+        <div>
+          <b>${modName}</b>
+          <span>Пройдено уровней: ${modDone} из ${modLessons.length}</span>
+        </div>
+        <span class="accent-gold" style="font-family:var(--font-num); font-weight:800;">${Math.round((modDone / modLessons.length) * 100)}%</span>
       </div>
-      <span class="accent-gold" style="font-family:var(--font-num); font-weight:800;">${Math.round((doneCount / pool.length) * 100)}%</span>
-    </div>
-    <div class="duo-path">
-      ${pool.map((les, idx) => {
-        const isDone = state.completedLessons.includes(les.id);
-        const isCurrent = !isDone && idx === doneCount;
-        const cls = isDone ? 'done' : isCurrent ? 'current' : '';
-        return `
-          <div class="duo-node-wrap">
-            <button class="duo-node ${cls}" data-lesson-id="${les.id}">${isDone ? '✓' : idx + 1}</button>
-            <div class="duo-node-label">${les.title}</div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+      <div class="duo-path">
+        ${modLessons.map(les => {
+          const idx = globalIdx++;
+          const isDone = state.completedLessons.includes(les.id);
+          const isCurrent = !isDone && idx === totalDone;
+          const cls = isDone ? 'done' : isCurrent ? 'current' : '';
+          return `
+            <div class="duo-node-wrap">
+              <button class="duo-node ${cls}" data-lesson-id="${les.id}">${isDone ? '✓' : idx + 1}</button>
+              <div class="duo-node-label">${les.title}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }).join('');
 
   mapBox.querySelectorAll('[data-lesson-id]').forEach(btn => {
     btn.addEventListener('click', () => {
