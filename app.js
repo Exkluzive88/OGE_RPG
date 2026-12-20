@@ -1,6 +1,7 @@
 import { state, initState, recordCorrect, recordWrong, buyOrEquipSkin, buyStreakFreeze, persistState, completeLesson, setAuthProfile, logoutProfile, addCoins } from './state.js';
 import { getLevelInfo, calcSubjectStats, buildLeagueTop } from './rpg.js';
 import { generateMathTask } from './math-generator.js';
+import { openExternalUrl, copyToClipboard } from './platform.js';
 
 // Многоцветная игровая векторная графика (аватары скинов и босс)
 const ICONS = {
@@ -880,36 +881,93 @@ function renderActiveLesson() {
 }
 
 
-// ===== ПАРТНЁРСКИЕ ОФФЕРЫ (ВСТАВЬ СВОИ ССЫЛКИ С PAMPADU / ADMITAD) =====
+// ===== БОЕВАЯ КОНФИГУРАЦИЯ APPLAB (РЕКВИЗИТЫ, ЮKASSA, МЕТРИКА, ПАРТНЁРЫ) =====
+const CONFIG = {
+  ymId: 114958647,
+  tgUsername: "exkluzive",
+  tgCommunityUrl: "https://t.me/applab_tools",
+  vkLink: "https://vk.ru/applab_tools",
+  ipotekaUrl: "https://exkluzive88.github.io/ipoteka-strateg/",
+  rassrochkaUrl: "https://exkluzive88.github.io/rassrochka-strateg/",
+  email: "Exklusive8@yandex.ru",
+  authWorkerUrl: "https://falling-cell-4ae4.iaprogdev.workers.dev",
+  yookassaEnabled: true,
+  sbpPhone: "+7 (965) 615-78-11",
+  recipientName: "Хардиков Станислав Андреевич",
+  inn: "165047136409",
+  yoomoneyUrl: "https://yoomoney.ru/to/4100116359897456",
+  cryptoBtc: "bc1qgw7x47ds7877vxsy2f6j3a4f44mrxt2usupg4kqg4cd48zxdmymst5pg4q",
+  cryptoUsdt: "0xbb9b2fb5b1c1cee2deabea0857ccfbd6b7fc50cb"
+};
+
+const BANK_URLS = {
+  sber:  { name: "Сбербанк", url: "https://online.sberbank.ru/" },
+  tbank: { name: "Т-Банк", url: "https://www.tbank.ru/mybank/" },
+  ozon:  { name: "Озон Банк", url: "https://finance.ozon.ru/" },
+  yapay: { name: "Яндекс Пэй", url: "https://bank.yandex.ru/" }
+};
+
+function trackGoal(goalName, params) {
+  try {
+    if (typeof window.ym === 'function' && CONFIG.ymId) {
+      window.ym(CONFIG.ymId, 'reachGoal', goalName, params || {});
+    }
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBar');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._ogeToastTimer);
+  window._ogeToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+}
+
+// Партнёрские предложения с реальной маркировкой erid
 const PARTNER_OFFERS = [
   {
-    tag: 'Онлайн-школа · 0 ₽',
-    title: 'Бесплатный вводный урок по ОГЭ',
-    desc: 'Разбери сложные задания 2-й части с преподавателем и получи план подготовки.',
-    cta: 'Записаться бесплатно →',
-    url: 'https://t.me/applab_tools' // Замени на партнёрскую ссылку (Фоксфорд / Умскул / Skysmart)
+    tag: 'Яндекс Банк · До 15,5%',
+    title: 'Накопительный «Сейв» на поступление и репетиторов',
+    desc: 'Откладывайте на подготовку к экзаменам или цели с ежедневным начислением процентов и снятием в любой момент.',
+    cta: 'Открыть «Сейв» →',
+    url: 'https://trk.ppdu.ru/click/czxqVwe2?erid=2SDnjck9Tog&siteId=31560',
+    erid: 'Реклама · АО «Яндекс Банк», лиц. ЦБ РФ № 3027 · erid: 2SDnjck9Tog'
   },
   {
-    tag: 'Карта 14+ · Кэшбэк',
-    title: 'Молодёжная карта с кэшбэком до 30%',
-    desc: 'Бесплатное обслуживание с 14 лет, яркий дизайн и кэшбэк на игры и фастфуд.',
-    cta: 'Оформить карту →',
-    url: 'https://t.me/applab_tools' // Замени на CPA-ссылку (trk.ppdu.ru / Пампаду)
+    tag: 'Альфа-Банк · Финансы семьи',
+    title: 'Рефинансирование и снижение платежей для родителей',
+    desc: 'Объедините кредиты в один платёж, чтобы освободить семейный бюджет на образование и курсы.',
+    cta: 'Рассчитать онлайн →',
+    url: 'https://trk.ppdu.ru/click/ppag76Lo?erid=2SDnjdZvBDW&siteId=31998',
+    erid: 'Реклама · АО «Альфа-Банк», ген. лицензия ЦБ РФ № 1326 · erid: 2SDnjdZvBDW'
   }
 ];
 
 const LEGAL_DOCS = {
   privacy: {
     title: 'Политика конфиденциальности (152-ФЗ)',
-    html: '<p>Приложение «ОГЭ 2027» (AppLab) уважает право пользователей на конфиденциальность. Игровой прогресс (XP, пройденные уроки, скины) хранится локально в браузере или в облачном хранилище выбранной платформы (VK / Telegram).</p><p>Мы не передаём персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ. По вопросам удаления данных: <a href="https://t.me/applab_tools" target="_blank" style="color:var(--gold);">t.me/applab_tools</a>.</p>'
+    html: `<p>Сервис «ОГЭ 2027» (экосистема AppLab) не требует обязательной регистрации и не передаёт персональные данные третьим лицам.</p>
+           <p>Игровой прогресс (XP, пройденные уровни, скины) хранится локально в браузере или в облачном хранилище вашей платформы (VK Mini Apps / Telegram Mini Apps).</p>
+           <p>В разделе «Полезные бонусы» размещены партнёрские (рекламные) предложения с обязательной маркировкой в соответствии со ст. 18.1 ФЗ «О рекламе».</p>
+           <p>Обращения по удалению данных: <a href="mailto:${CONFIG.email}" style="color:var(--gold);">${CONFIG.email}</a> · Telegram: <b>@${CONFIG.tgUsername}</b>.</p>`
   },
   offer: {
     title: 'Пользовательское соглашение и оферта',
-    html: '<p>Сервис «ОГЭ 2027» предоставляет доступ к интерактивному тренажёру, теории и виртуальным игровым предметам (монетам и скинам). Базовый функционал бесплатен.</p><p>Оплата PRO-доступа и пакетов монет осуществляется через защищённые платёжные шлюзы с выдачей электронного чека по 54-ФЗ. Возврат средств за неоказанные цифровые услуги регулируется Законом «О защите прав потребителей».</p>'
+    html: `<p><b>Исполнитель:</b> ${CONFIG.recipientName} (Самозанятый, НПД, ИНН ${CONFIG.inn}).</p>
+           <p>Сервис «ОГЭ 2027» предоставляет интерактивный тренажёр по открытым материалам ФИПИ, а также платный PRO-доступ и пакеты игровой валюты (монет).</p>
+           <p><b>Срок предоставления:</b> доступ и монеты начисляются автоматически сразу после подтверждения оплаты. Электронный чек формируется по 54-ФЗ / 422-ФЗ.</p>
+           <p><b>Возврат:</b> при техническом сбое возврат осуществляется в течение 3–5 рабочих дней по обращению на <b>${CONFIG.email}</b> или в Telegram <b>@${CONFIG.tgUsername}</b>.</p>`
   },
   details: {
-    title: 'Реквизиты и маркировка рекламы',
-    html: '<p><b>Проект:</b> AppLab · ОГЭ 2027</p><p><b>Статус:</b> Самозанятый / ИП (укажите ФИО и ИНН перед запуском приёма платежей)</p><p><b>Сообщества:</b> <a href="https://vk.ru/applab_tools" target="_blank" style="color:var(--gold);">vk.ru/applab_tools</a> · <a href="https://t.me/applab_tools" target="_blank" style="color:var(--gold);">t.me/applab_tools</a></p><p>Партнёрские предложения в разделе «Бонусы» являются рекламой (ст. 18.1 ФЗ «О рекламе»).</p>'
+    title: 'Реквизиты и контакты',
+    html: `<p><b>Исполнитель:</b> ${CONFIG.recipientName}<br>
+              <b>Статус:</b> Самозанятый (НПД)<br>
+              <b>ИНН:</b> <span style="font-family:var(--font-num);">${CONFIG.inn}</span><br>
+              <b>Телефон (СБП):</b> ${CONFIG.sbpPhone}<br>
+              <b>Email:</b> ${CONFIG.email}<br>
+              <b>Поддержка Telegram:</b> @${CONFIG.tgUsername}</p>
+           <p><b>Сообщества AppLab:</b> <a href="${CONFIG.vkLink}" target="_blank" style="color:var(--gold);">vk.ru/applab_tools</a> · <a href="${CONFIG.tgCommunityUrl}" target="_blank" style="color:var(--gold);">t.me/applab_tools</a></p>`
   }
 };
 
@@ -917,13 +975,199 @@ let pendingPayment = null;
 
 function openPayModal(cfg) {
   pendingPayment = cfg;
+  trackGoal('oge_pay_open', { item: cfg.modId, price: cfg.price });
   document.getElementById('payModalTitle').textContent = cfg.title;
   document.getElementById('payModalDesc').textContent = cfg.desc;
+  const ykBtn = document.getElementById('btnPayYooKassa');
+  if (ykBtn) ykBtn.textContent = `Оплатить по СБП / Картой (${cfg.price} ₽)`;
   document.getElementById('payModal').classList.add('open');
 }
 
+async function requestYooKassaCheckout(modId, payMethod, amount) {
+  const baseUrl = String(CONFIG.authWorkerUrl || '').replace(/\/+$/, '');
+  const payload = {
+    modId,
+    payMethod,
+    amount,
+    deviceId: state.deviceId,
+    returnUrl: window.location.origin + window.location.pathname
+  };
+  const resp = await fetch(baseUrl + '/create-payment', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await resp.json().catch(() => ({}));
+  return { resp, data };
+}
+
+async function startRealPayment(payMethod = null) {
+  if (!pendingPayment) return;
+  const { modId, price, coinsAmount } = pendingPayment;
+  trackGoal('oge_pay_click', { modId, price, payMethod: payMethod || 'sbp' });
+
+  const ymUrl = `${CONFIG.yoomoneyUrl}?sum=${encodeURIComponent(price)}`;
+
+  if (payMethod === 'yoomoney') {
+    openExternalUrl(ymUrl);
+    showToast(`Открыта оплата ЮMoney (${price} ₽)`);
+    return;
+  }
+  if (payMethod === 'btc') {
+    await copyToClipboard(CONFIG.cryptoBtc);
+    showToast(`BTC-адрес скопирован (${price} ₽)`);
+    return;
+  }
+  if (payMethod === 'usdt') {
+    await copyToClipboard(CONFIG.cryptoUsdt);
+    showToast(`USDT-адрес скопирован (${price} ₽)`);
+    return;
+  }
+
+  // Попытка оплаты через Cloudflare Worker + ЮKassa
+  const btn = document.getElementById('btnPayYooKassa');
+  const origTxt = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Открываем оплату...'; }
+
+  try {
+    let { resp, data } = await requestYooKassaCheckout(modId, payMethod, price);
+    if ((!resp.ok || !data.ok || !data.confirmationUrl) && payMethod) {
+      ({ resp, data } = await requestYooKassaCheckout(modId, null, price));
+    }
+    if (resp.ok && data.ok && data.confirmationUrl && /^https:\/\//i.test(data.confirmationUrl)) {
+      if (data.orderCode) {
+        try {
+          localStorage.setItem('oge_pending_yk_order', JSON.stringify({
+            orderCode: String(data.orderCode),
+            modId,
+            coinsAmount: coinsAmount || 0
+          }));
+        } catch {}
+      }
+      document.getElementById('payModal').classList.remove('open');
+      openExternalUrl(data.confirmationUrl);
+      showToast('Оплата открыта — после подтверждения вернитесь сюда');
+      return;
+    }
+    // Если Worker ещё не знает новый modId — плавный переход на ЮMoney с точной суммой
+    openExternalUrl(ymUrl);
+    showToast(`Открыта оплата ${price} ₽ через ЮMoney`);
+  } catch (e) {
+    await copyToClipboard(CONFIG.sbpPhone);
+    showToast(`Номер СБП скопирован: ${CONFIG.sbpPhone} (${price} ₽)`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = origTxt; }
+  }
+}
+
+async function checkReturnedYooKassaOrder() {
+  const params = new URLSearchParams(window.location.search);
+  let ykOrder = params.get('yk_order') || params.get('key');
+  let pendingMeta = null;
+
+  try {
+    const raw = localStorage.getItem('oge_pending_yk_order');
+    if (raw) pendingMeta = JSON.parse(raw);
+  } catch {}
+
+  if (!ykOrder && pendingMeta && pendingMeta.orderCode) ykOrder = pendingMeta.orderCode;
+  if (!ykOrder || !/^[A-Z0-9_-]{6,64}$/i.test(ykOrder)) return;
+
+  const baseUrl = String(CONFIG.authWorkerUrl || '').replace(/\/+$/, '');
+  try {
+    const resp = await fetch(baseUrl + '/check-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderCode: ykOrder.toUpperCase(), deviceId: state.deviceId })
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok && data.ok) {
+      try { localStorage.removeItem('oge_pending_yk_order'); } catch {}
+      const mod = data.modId || (pendingMeta && pendingMeta.modId) || 'oge_pro';
+      if (mod.startsWith('coins_') && pendingMeta && pendingMeta.coinsAmount) {
+        addCoins(pendingMeta.coinsAmount);
+        showToast(`✓ Зачислено +${pendingMeta.coinsAmount} монет!`);
+      } else {
+        state.isPro = true;
+        state.hearts = 99;
+        state.orderCode = data.orderCode || ykOrder.toUpperCase();
+        persistState();
+        showToast('✓ Оплата подтверждена — PRO активирован!');
+      }
+      renderHUD();
+      renderSkins();
+      if (params.has('yk_order') || params.has('key')) {
+        params.delete('yk_order'); params.delete('key');
+        const qs = params.toString();
+        window.history.replaceState({}, document.title, window.location.pathname + (qs ? '?' + qs : ''));
+      }
+    }
+  } catch {}
+}
+
+async function restoreAccessByCode() {
+  const input = document.getElementById('restoreCodeInput');
+  const btn = document.getElementById('btnRestoreCode');
+  const code = String(input ? input.value : '').trim().toUpperCase();
+  if (!code || code.length < 4) { showToast('Введите код заказа или промокод'); return; }
+
+  const baseUrl = String(CONFIG.authWorkerUrl || '').replace(/\/+$/, '');
+  if (btn) { btn.disabled = true; btn.textContent = 'Проверяем...'; }
+
+  try {
+    let resp = await fetch(baseUrl + '/check-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderCode: code, deviceId: state.deviceId })
+    });
+    let data = await resp.json().catch(() => ({}));
+
+    if (resp.status === 404) {
+      resp = await fetch(baseUrl + '/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, modId: 'auto', deviceId: state.deviceId })
+      });
+      data = await resp.json().catch(() => ({}));
+    }
+
+    if (resp.ok && data.ok) {
+      state.isPro = true;
+      state.hearts = 99;
+      state.orderCode = code;
+      persistState();
+      renderHUD();
+      document.getElementById('restoreModal').classList.remove('open');
+      showToast('✓ PRO-доступ успешно восстановлен!');
+      return;
+    }
+    showToast(data.error || 'Код не найден или оплата ещё не подтверждена');
+  } catch {
+    showToast('Нет связи с сервером проверки');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Активировать доступ'; }
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') checkReturnedYooKassaOrder();
+});
+
 function initV2Modules() {
-  // Партнёры
+  // Перехват внешних ссылок внутри VK / Telegram Mini Apps
+  document.addEventListener('click', (ev) => {
+    const link = ev.target && ev.target.closest ? ev.target.closest('a[target="_blank"][href]') : null;
+    if (!link) return;
+    if (document.body.classList.contains('is-vk-miniapp') || document.body.classList.contains('is-tg-miniapp')) {
+      const href = link.getAttribute('href');
+      if (href && /^https?:\/\//i.test(href)) {
+        ev.preventDefault();
+        openExternalUrl(href);
+      }
+    }
+  });
+
+  // Партнёры с маркировкой erid
   const pGrid = document.getElementById('partnerGrid');
   if (pGrid) {
     pGrid.innerHTML = PARTNER_OFFERS.map(o => `
@@ -933,9 +1177,27 @@ function initV2Modules() {
           <b style="display:block; margin:4px 0;">${o.title}</b>
           <p>${o.desc}</p>
         </div>
-        <a href="${o.url}" target="_blank" rel="noopener noreferrer" class="pill-cta indigo" style="text-decoration:none;">${o.cta}</a>
+        <div>
+          <a href="${o.url}" target="_blank" rel="noopener noreferrer nofollow" class="pill-cta indigo" style="text-decoration:none; width:100%;">${o.cta}</a>
+          <div class="erid-note">${o.erid}</div>
+        </div>
       </div>
     `).join('');
+  }
+
+  // Переопределяем кнопку PRO на реальную оплату 299 ₽
+  const proBtn = document.getElementById('btnActivatePro');
+  if (proBtn) {
+    const newBtn = proBtn.cloneNode(true);
+    proBtn.parentNode.replaceChild(newBtn, proBtn);
+    newBtn.addEventListener('click', () => {
+      openPayModal({
+        modId: 'oge_pro',
+        price: 299,
+        title: 'ОГЭ 2027 PRO · 299 ₽',
+        desc: 'Безлимитные сердечки, все Босс-битвы и повышенные награды до конца учебного года.'
+      });
+    });
   }
 
   // Пакеты монет
@@ -944,27 +1206,49 @@ function initV2Modules() {
       const amount = Number(btn.dataset.buyCoins);
       const price = Number(btn.dataset.price);
       openPayModal({
+        modId: `coins_${amount}`,
+        price,
+        coinsAmount: amount,
         title: `Пакет ${amount} монет · ${price} ₽`,
-        desc: 'Монеты мгновенно зачислятся на баланс для покупки скинов и заморозки серии.',
-        onSuccess: () => {
-          addCoins(amount);
-          renderHUD();
-          renderSkins();
-        }
+        desc: 'Монеты зачислятся на баланс для покупки скинов и заморозки серии.'
       });
     });
   });
 
-  // Кнопки выбора способа оплаты (здесь подключается реальный редирект ЮKassa / Robokassa / VK Pay)
-  document.querySelectorAll('[data-pay-method]').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      if (pendingPayment && pendingPayment.onSuccess) {
-        pendingPayment.onSuccess();
-        spawnSparks(e.clientX, e.clientY);
+  // Быстрые кнопки банков в модалке оплаты
+  document.querySelectorAll('[data-pay-bank]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const key = btn.dataset.payBank;
+      const b = BANK_URLS[key] || BANK_URLS.sber;
+      const price = pendingPayment ? pendingPayment.price : 299;
+      if (key === 'sber' || key === 'tbank') {
+        const map = { sber: 'sberbank', tbank: 'tinkoff_bank' };
+        startRealPayment(map[key]);
+      } else {
+        await copyToClipboard(CONFIG.sbpPhone);
+        showToast(`Номер СБП скопирован (${price} ₽) — переведите в ${b.name}`);
+        openExternalUrl(b.url);
       }
-      document.getElementById('payModal').classList.remove('open');
     });
   });
+
+  // Способы оплаты
+  document.querySelectorAll('[data-pay-method]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.payMethod;
+      startRealPayment(m === 'sbp' ? null : m);
+    });
+  });
+
+  // Восстановление доступа
+  ['btnOpenRestore', 'btnProRestoreLink'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => {
+      document.getElementById('payModal').classList.remove('open');
+      document.getElementById('restoreModal').classList.add('open');
+    });
+  });
+  document.getElementById('btnRestoreCode')?.addEventListener('click', restoreAccessByCode);
 
   // Модалка авторизации
   document.getElementById('btnOpenAuth').addEventListener('click', () => {
@@ -981,6 +1265,7 @@ function initV2Modules() {
       renderHUD();
       spawnSparks(e.clientX, e.clientY);
       document.getElementById('authModal').classList.remove('open');
+      showToast('Профиль сохранён');
     });
   });
 
@@ -991,12 +1276,14 @@ function initV2Modules() {
     renderHUD();
     spawnSparks(e.clientX, e.clientY);
     document.getElementById('authModal').classList.remove('open');
+    showToast('Имя сохранено');
   });
 
   document.getElementById('btnLogout').addEventListener('click', () => {
     logoutProfile();
     renderHUD();
     document.getElementById('authModal').classList.remove('open');
+    showToast('Вы вышли из профиля');
   });
 
   // Юридические документы
@@ -1020,6 +1307,8 @@ function initV2Modules() {
       if (e.target === bg) bg.classList.remove('open');
     });
   });
+
+  checkReturnedYooKassaOrder();
 }
 
 bootstrap();

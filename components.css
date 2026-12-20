@@ -914,3 +914,74 @@
   flex-direction: column;
   gap: 8px;
 }
+
+
+/* ===== БОЕВЫЕ ПЛАТЕЖИ, БАНКИ, ERID И TOAST ===== */
+.pay-banks-box {
+  background: var(--panel-deep);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+}
+.pay-banks-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.bank-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.b-chip {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.b-chip:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.b-chip.b-sber { background: #21A038; color: #fff; }
+.b-chip.b-tbank { background: #FFDD2D; color: #140D24; }
+.b-chip.b-ozon { background: #005BFF; color: #fff; }
+.b-chip.b-ypay { background: #F8FAFC; color: #140D24; }
+
+.auth-btn.crypto {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.auth-btn.crypto:hover { border-color: var(--gold); }
+
+.erid-note {
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.8;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.toast-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 13, 36, 0.96);
+  border: 1.5px solid var(--gold);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
+  z-index: 2000;
+  display: none;
+  max-width: 90vw;
+  text-align: center;
+}

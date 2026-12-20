@@ -9,6 +9,20 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#140D24" />
   <link rel="canonical" href="https://exkluzive88.github.io/OGE_RPG/" />
+  <meta name="google-site-verification" content="JKsfWhICvdF4h9yJu0-eUcFJHRFKziIvupiRF5crNs8" />
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(114958647, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js" defer></script>
 
   <!-- Open Graph (красивое превью при отправке ссылки в соцсетях и мессенджерах) -->
   <meta property="og:type" content="website" />
@@ -21,21 +35,35 @@
 
   <!-- Структурированные данные для Яндекса и Google -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ОГЭ 2027 — Тренажёр ФИПИ",
-    "url": "https://exkluzive88.github.io/OGE_RPG/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "All",
-    "inLanguage": "ru",
-    "description": "Интерактивный RPG-тренажёр для подготовки к ОГЭ 2027 по базе ФИПИ с прогнозом оценки, разборами, флэш-карточками и битвами с боссами.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "RUB"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "ОГЭ 2027 — Тренажёр ФИПИ",
+      "url": "https://exkluzive88.github.io/OGE_RPG/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ru",
+      "description": "Интерактивный RPG-тренажёр для подготовки к ОГЭ 2027 по базе ФИПИ с прогнозом оценки, теорией, флэш-карточками и битвами с боссами.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какие предметы доступны в тренажёре ОГЭ 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Доступны 4 главных предмета по актуальным демоверсиям ФИПИ 2027: Математика (31 балл), Русский язык (38 баллов), Обществознание (20 заданий, 32 балла) и Информатика (21 балл)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Сохраняется ли прогресс подготовки в ВКонтакте и Telegram?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Да, при открытии через VK Mini Apps и Telegram Mini Apps прогресс, пройденные уровни и скины автоматически синхронизируются с облаком платформы." }
+        }
+      ]
     }
-  }
+  ]
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,6 +79,7 @@
   </style>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114958647" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <div class="shell">
     <!-- Боковая навигация -->
     <aside class="sidebar">
@@ -313,6 +342,7 @@
             <div class="pro-actions">
               <button class="btn-pro-main" id="btnActivatePro">Оплатить самому (СБП / Карта) · 299 ₽</button>
               <button class="btn-pro-parent" id="btnAskParents">Отправить ссылку родителям</button>
+              <button class="legal-link" id="btnProRestoreLink" style="margin-top:4px; color:var(--gold);">🔑 Уже оплачивали? Восстановить доступ</button>
             </div>
             <div class="fb" id="proFb"></div>
           </div>
@@ -334,7 +364,9 @@
             <b>ОГЭ 2027 · AppLab</b>
             <p class="muted-text">Независимый образовательный тренажёр по открытым материалам ФИПИ.</p>
           </div>
-          <div class="footer-socials">
+          <div class="footer-socials" style="flex-wrap:wrap;">
+            <a href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank" rel="noopener noreferrer" class="social-pill" style="background:rgba(139,92,246,0.25); border:1px solid var(--border-hi);">Ипотечный Стратег ↗</a>
+            <a href="https://exkluzive88.github.io/rassrochka-strateg/" target="_blank" rel="noopener noreferrer" class="social-pill" style="background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.4);">Рассрочка Стратег ↗</a>
             <a href="https://vk.ru/applab_tools" target="_blank" rel="noopener noreferrer" class="social-pill vk">ВКонтакте</a>
             <a href="https://t.me/applab_tools" target="_blank" rel="noopener noreferrer" class="social-pill tg">Telegram</a>
           </div>
@@ -370,22 +402,62 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ОПЛАТЫ (УЧЕНИК / СБП / КАРТА / РОДИТЕЛИ) -->
+  <!-- МОДАЛКА ОПЛАТЫ (СБП / ЮKASSA / ЮMONEY / КРИПТО / ВОССТАНОВЛЕНИЕ) -->
   <div class="modal-backdrop" id="payModal">
     <div class="modal-box">
       <div class="modal-head">
         <b id="payModalTitle">Оплата</b>
         <button class="modal-close" data-close-modal="payModal">✕</button>
       </div>
-      <p class="muted-text" id="payModalDesc" style="margin-bottom:14px;"></p>
-      <div class="auth-stack">
-        <button class="auth-btn sbp" data-pay-method="sbp">Оплатить через СБП (быстро по QR)</button>
-        <button class="auth-btn card" data-pay-method="card">Банковская карта (Мир / Visa / MC)</button>
-        <button class="auth-btn vk" data-pay-method="vkpay">VK Pay / Telegram Stars</button>
+      <p class="muted-text" id="payModalDesc" style="margin-bottom:12px;"></p>
+
+      <div class="pay-banks-box">
+        <div class="pay-banks-top">
+          <span>Быстрая оплата через банк:</span>
+          <div class="bank-chips">
+            <button type="button" class="b-chip b-sber" data-pay-bank="sber">✓ Сбер ↗</button>
+            <button type="button" class="b-chip b-tbank" data-pay-bank="tbank">Т-Банк ↗</button>
+            <button type="button" class="b-chip b-ozon" data-pay-bank="ozon">Озон ↗</button>
+            <button type="button" class="b-chip b-ypay" data-pay-bank="yapay">⚡ Я.Пэй ↗</button>
+          </div>
+        </div>
+        <button class="auth-btn sbp" id="btnPayYooKassa" data-pay-method="sbp">Оплатить по СБП / Картой (ЮKassa)</button>
       </div>
-      <p class="muted-text" style="margin-top:12px; font-size:11px;">Нажимая «Оплатить», вы соглашаетесь с условиями публичной оферты. Чек отправляется автоматически по 54-ФЗ.</p>
+
+      <div class="auth-stack" style="margin-top:10px;">
+        <button class="auth-btn card" data-pay-method="yoomoney">Оплатить через ЮMoney</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="auth-btn crypto" data-pay-method="btc">Bitcoin (BTC)</button>
+          <button class="auth-btn crypto" data-pay-method="usdt">USDT</button>
+        </div>
+      </div>
+
+      <p class="muted-text" style="margin-top:12px; font-size:11px; line-height:1.45;">
+        После оплаты вернитесь на эту вкладку — доступ активируется автоматически. При переводе по номеру СБП/крипто напишите в Telegram <b>@exkluzive</b>. Чек по 54-ФЗ (НПД).
+      </p>
+      <div style="text-align:center; margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+        <button type="button" class="legal-link" id="btnOpenRestore" style="color:var(--gold); font-weight:700;">Уже оплачивали? Восстановить доступ по коду →</button>
+      </div>
     </div>
   </div>
+
+  <!-- МОДАЛКА ВОССТАНОВЛЕНИЯ ДОСТУПА -->
+  <div class="modal-backdrop" id="restoreModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <b>Восстановить PRO-доступ</b>
+        <button class="modal-close" data-close-modal="restoreModal">✕</button>
+      </div>
+      <p class="muted-text" style="margin-bottom:12px;">Введите код заказа из чека ЮKassa (например, <code>YK_...</code>) или промокод доступа:</p>
+      <div class="auth-quick">
+        <input type="text" class="exam-input" id="restoreCodeInput" placeholder="YK_..." autocomplete="off" style="text-transform:uppercase;" />
+        <button class="pill-cta gold" id="btnRestoreCode" style="width:100%; padding:11px;">Активировать доступ</button>
+      </div>
+      <p class="muted-text" style="margin-top:10px; font-size:11.5px;">Не нашли код? Напишите в Telegram <b>@exkluzive</b> или на <b>Exklusive8@yandex.ru</b> с чеком — восстановим за 5 минут.</p>
+    </div>
+  </div>
+
+  <div class="toast-bar" id="toastBar">Готово</div>
 
   <!-- МОДАЛКА ЮРИДИЧЕСКОЙ ИНФОРМАЦИИ -->
   <div class="modal-backdrop" id="legalModal">

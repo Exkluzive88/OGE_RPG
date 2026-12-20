@@ -1,7 +1,9 @@
-import { loadStorage, saveStorage } from './platform.js';
+import { initPlatform, loadStorage, saveStorage } from './platform.js';
 
 const DEFAULT_STATE = {
   userName: 'Ученик · 9 класс',
+  deviceId: null,
+  orderCode: null,
   authProvider: null, // 'vk' | 'yandex' | 'tg' | 'email' | null
   xp: 0,
   coins: 20, // Стартовый баланс снижен, чтобы монеты имели ценность
@@ -21,10 +23,17 @@ const DEFAULT_STATE = {
 export let state = { ...DEFAULT_STATE };
 
 export async function initState() {
+  const { autoUser } = await initPlatform();
   const saved = await loadStorage();
   if (saved) state = { ...DEFAULT_STATE, ...saved };
   if (!Array.isArray(state.completedLessons)) state.completedLessons = [];
   if (!Array.isArray(state.solvedIds)) state.solvedIds = [];
+  if (!state.deviceId) { state.deviceId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9); saveStorage(state); }
+  if (autoUser && !state.authProvider) {
+    state.authProvider = autoUser.provider;
+    state.userName = autoUser.name;
+    saveStorage(state);
+  }
   return state;
 }
 
